@@ -1,0 +1,6 @@
+[
+  {"id": 12, "title": "Cien años de soledad", "authors": ["Gabriel García Márquez"], "year": 1967, "publisher": "Sudamericana", "additionalInfo": "Ejemplar de la primera edición, con señaladores y notas marginales a lápiz.", "isAvailable": true, "images": []},
+  {"id": 27, "title": "Rayuela", "authors": ["Julio Cortázar"], "year": 1963, "publisher": "Alfaguara", "additionalInfo": "Edición conmemorativa de los cincuenta años. Incluye una guía de lectura y el índice de capítulos.", "isAvailable": true, "images": []},
+  {"id": 41, "title": "La invención de Morel", "authors": ["Adolfo Bioy Casares"], "year": 1940, "publisher": "Losada", "additionalInfo": "Prólogo de Jorge Luis Borges. Encuadernación en tapa blanda con leve desgaste en el lomo.", "isAvailable": false, "images": []},
+  {"id": 58, "title": "Antología de la literatura fantástica", "authors": ["Jorge Luis Borges", "Silvina Ocampo", "Adolfo Bioy Casares"], "year": null, "publisher": "Sudamericana", "additionalInfo": "Selección de cuentos fantásticos. Ejemplar sin fecha de edición registrada.", "isAvailable": false, "images": ["assets/img/placeholder.svg", "assets/img/placeholder.svg"]}
+]

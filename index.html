@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de libros e inventario de la Biblioteca HRZ.">
+  <title>Biblioteca HRZ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Catálogo abierto</p>
+      <h1>Biblioteca HRZ</h1>
+      <p class="lede">Un solo lugar para explorar los libros de la biblioteca y los artículos del inventario.</p>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <section class="catalog" aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">Biblioteca</h2>
+        <p id="library-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="library-search">Buscar por título o autor</label>
+          <input id="library-search" type="search" placeholder="Ej.: Cortázar" autocomplete="off" disabled>
+        </div>
+        <label class="check">
+          <input id="library-available" type="checkbox" disabled>
+          <span>Solo disponibles</span>
+        </label>
+      </div>
+      <p id="library-error" class="error" role="alert" hidden></p>
+      <div class="table-wrap" role="region" aria-label="Listado de libros" tabindex="0">
+        <table>
+          <caption>Catálogo de la biblioteca</caption>
+          <thead>
+            <tr>
+              <th scope="col">Portada</th>
+              <th scope="col">Título</th>
+              <th scope="col">Autores</th>
+              <th scope="col">Año</th>
+              <th scope="col">Editorial</th>
+              <th scope="col">Disponibilidad</th>
+            </tr>
+          </thead>
+          <tbody id="library-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="inventory-title">
+      <div class="section-head">
+        <h2 id="inventory-title">Inventario</h2>
+        <p id="inventory-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="inventory-type">Filtrar por tipo</label>
+          <select id="inventory-type" disabled>
+            <option value="">Todos los tipos</option>
+          </select>
+        </div>
+      </div>
+      <p id="inventory-error" class="error" role="alert" hidden></p>
+      <div id="inventory-grid" class="grid"></div>
+      <p id="inventory-empty" class="empty" hidden>No hay artículos de este tipo.</p>
+    </section>
+
+    <noscript>
+      <section class="catalog notice" aria-labelledby="noscript-title">
+        <h2 id="noscript-title">JavaScript está desactivado</h2>
+        <p>Los catálogos necesitan JavaScript para mostrarse. Puedes consultar los datos completos en:</p>
+        <ul>
+          <li><a href="data/biblioteca.json">Biblioteca (JSON)</a></li>
+          <li><a href="data/inventario.json">Inventario (JSON)</a></li>
+        </ul>
+      </section>
+    </noscript>
+  </main>
+</body>
+</html>

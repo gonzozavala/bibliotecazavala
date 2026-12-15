@@ -1,0 +1,6 @@
+[
+  {"id": 7, "name": "Cuaderno A5 tapa dura", "description": "Cuaderno cosido de 160 páginas con papel marfil y tapa forrada en tela.", "type": "Papelería", "price": 8500, "isAvailable": true, "images": []},
+  {"id": 15, "name": "Tote bag de la biblioteca", "description": "Bolsa de algodón crudo con estampado serigrafiado y asas reforzadas.", "type": "Textil", "price": 12000, "isAvailable": true, "images": []},
+  {"id": 23, "name": "Lámpara de lectura plegable", "description": "Lámpara LED con brazo articulado, luz cálida y tres niveles de intensidad.", "type": "Iluminación", "price": null, "isAvailable": false, "images": []},
+  {"id": 31, "name": "Sello ex libris", "description": "Sello de goma con entintado automático y diseño de ex libris personalizable.", "type": "Papelería", "price": 6200, "isAvailable": false, "images": []}
+]
