@@ -44,6 +44,104 @@ function availabilityBadge(isAvailable) {
   return createBadge(isAvailable ? 'Disponible' : 'No disponible', isAvailable ? 'yes' : 'no');
 }
 
+function buildInquiryText(book) {
+  const lines = [
+    `Título: ${book.title}`,
+    `Autores: ${book.authors.join(', ')}`,
+    `Año: ${book.year ?? '—'}`,
+    `Editorial: ${book.publisher}`,
+    `Disponibilidad: ${book.isAvailable ? 'Disponible' : 'No disponible'}`,
+  ];
+  if (book.additionalInfo) lines.push(`Observaciones: ${book.additionalInfo}`);
+  return lines.join('\n');
+}
+
+function createBookDialog() {
+  const dialog = el('dialog', 'book-dialog');
+  const media = el('div', 'dialog-media');
+  const close = el('button', 'dialog-close', '×');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Cerrar');
+  const stage = el('div', 'dialog-stage');
+  const prev = el('button', 'carousel-btn', '‹');
+  const next = el('button', 'carousel-btn', '›');
+  prev.type = next.type = 'button';
+  prev.setAttribute('aria-label', 'Imagen anterior');
+  next.setAttribute('aria-label', 'Imagen siguiente');
+  const counter = el('span', 'carousel-counter');
+  const controls = el('div', 'carousel-controls');
+  controls.append(prev, counter, next);
+  media.append(close, stage, controls);
+  const details = el('dl', 'dialog-details');
+  const footer = el('div', 'dialog-footer');
+  const inquire = el('button', 'inquire-btn', 'Me interesa');
+  inquire.type = 'button';
+  footer.append(inquire);
+  dialog.append(media, details, footer);
+  document.body.append(dialog);
+  return { dialog, close, stage, controls, prev, next, counter, details, inquire };
+}
+
+const bookDialog = createBookDialog();
+
+function renderDialogImage(book) {
+  const total = book.images.length;
+  const alt = book.authors.length ? `${book.title} — ${book.authors.join(', ')}` : book.title;
+  const src = total ? book.images[bookDialog.index].replace('-480', '-1200') : null;
+  bookDialog.stage.replaceChildren(src ? createImage(src, alt, 1200, 1600) : createPlaceholder());
+  bookDialog.controls.hidden = total < 2;
+  bookDialog.counter.textContent = total ? `${bookDialog.index + 1} / ${total}` : '';
+  bookDialog.prev.disabled = bookDialog.index === 0;
+  bookDialog.next.disabled = bookDialog.index === total - 1;
+}
+
+function openBookDialog(book, trigger) {
+  bookDialog.book = book;
+  bookDialog.index = 0;
+  bookDialog.opener = trigger;
+  const fields = [
+    ['Título', book.title],
+    ['Autores', book.authors.join(', ')],
+    ['Año', book.year ?? '—'],
+    ['Editorial', book.publisher],
+    ['Disponibilidad', book.isAvailable ? 'Disponible' : 'No disponible'],
+  ];
+  if (book.additionalInfo) fields.push(['Observaciones', book.additionalInfo]);
+  const list = document.createDocumentFragment();
+  fields.forEach(([label, value]) => list.append(el('dt', '', label), el('dd', '', String(value))));
+  bookDialog.details.replaceChildren(list);
+  bookDialog.inquire.onclick = () => window.alert(buildInquiryText(book));
+  renderDialogImage(book);
+  bookDialog.dialog.showModal();
+}
+
+function moveCarousel(step) {
+  const book = bookDialog.book;
+  if (!book || book.images.length < 2) return;
+  const index = bookDialog.index + step;
+  if (index < 0 || index >= book.images.length) return;
+  bookDialog.index = index;
+  renderDialogImage(book);
+}
+
+function closeBookDialog() {
+  bookDialog.dialog.close();
+  bookDialog.opener?.focus();
+}
+
+bookDialog.close.addEventListener('click', closeBookDialog);
+bookDialog.dialog.addEventListener('click', (event) => {
+  if (event.target === bookDialog.dialog) closeBookDialog();
+});
+bookDialog.dialog.addEventListener('close', () => bookDialog.opener?.focus());
+bookDialog.prev.addEventListener('click', () => moveCarousel(-1));
+bookDialog.next.addEventListener('click', () => moveCarousel(1));
+bookDialog.dialog.addEventListener('keydown', (event) => {
+  if (!bookDialog.book || bookDialog.book.images.length < 2) return;
+  if (event.key === 'ArrowLeft') { event.preventDefault(); moveCarousel(-1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); moveCarousel(1); }
+});
+
 function createBookRow(book) {
   const alt = book.authors.length ? `${book.title} — ${book.authors.join(', ')}` : book.title;
   const cover = el('div', 'book-cover');
@@ -53,22 +151,15 @@ function createBookRow(book) {
 
   const titleCell = el('th', 'cell-title');
   titleCell.scope = 'row';
-  titleCell.append(el('span', 'book-title', book.title));
-  const extra = el('div', 'book-extra');
-  extra.append(el('p', '', book.additionalInfo || 'Sin información adicional.'));
-  if (book.images.length) {
-    const gallery = el('div', 'gallery');
-    book.images.forEach((src) => gallery.append(createImage(src.replace('-480', '-1200'), alt, 56, 84)));
-    extra.append(gallery);
-  }
-  const details = el('details');
-  details.append(el('summary', '', 'Más información'), extra);
-  titleCell.append(details);
+  const titleButton = el('button', 'book-title', book.title);
+  titleButton.type = 'button';
+  titleCell.append(titleButton);
 
   const availability = el('td');
   availability.append(availabilityBadge(book.isAvailable));
-  const row = el('tr');
+  const row = el('tr', 'book-row');
   row.append(coverCell, titleCell, el('td', 'book-authors', book.authors.join(', ')), el('td', 'book-year', book.year ?? '—'), el('td', 'book-publisher', book.publisher), availability);
+  row.addEventListener('click', () => openBookDialog(book, titleButton));
   return { book, row, haystack: normalizeText(`${book.title} ${book.authors.join(' ')}`) };
 }
 

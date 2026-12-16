@@ -85,18 +85,43 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .cell-cover, thead th:first-child { width: 64px; }
 .empty-cell { padding: 2rem 1rem; color: var(--muted); text-align: center; }
 .book-cover, .book-cover img, .book-cover .placeholder { width: 64px; height: 96px; }
-.book-cover img, .book-cover .placeholder, .gallery img, .gallery .placeholder { border-radius: .35rem; }
-.book-title { display: block; font-size: 1rem; line-height: 1.35; }
-.book-title, .book-authors, .book-publisher, .book-extra p { overflow-wrap: anywhere; }
+.book-cover img, .book-cover .placeholder { border-radius: .35rem; }
+.book-row { cursor: pointer; }
+.book-title, .book-authors, .book-publisher { overflow-wrap: anywhere; }
+.book-title { display: block; width: 100%; padding: 0; color: inherit; font: inherit; font-size: 1rem; line-height: 1.35; text-align: left; background: none; border: 0; cursor: pointer; }
 .book-authors { color: var(--ink); }
 .book-year, .book-publisher { color: var(--muted); }
-details { margin-top: .3rem; font-weight: 400; }
-summary { width: fit-content; color: var(--accent-dark); font-size: .82rem; font-weight: 700; cursor: pointer; text-underline-offset: .18em; border-radius: .25rem; }
-summary:hover { color: var(--ink); }
-.book-extra { max-width: 24rem; margin-top: .4rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
-.book-extra p { margin: 0 0 .55rem; }
-.gallery { display: flex; flex-wrap: wrap; gap: .45rem; }
-.gallery img, .gallery .placeholder { width: 56px; height: 84px; border: 1px solid var(--line); }
+.book-dialog {
+  width: min(92vw, 24rem); max-height: 92vh; padding: 0; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: auto;
+}
+.book-dialog::backdrop { background: rgb(43 38 31 / 55%); }
+.dialog-media { position: relative; background: #eae4d8; border-bottom: 1px solid var(--line); }
+.dialog-close {
+  position: absolute; top: .5rem; right: .5rem; z-index: 1; width: 2rem; height: 2rem;
+  color: #fff; font-size: 1.35rem; line-height: 1; background: rgb(43 38 31 / 70%);
+  border: 0; border-radius: 50%; cursor: pointer;
+}
+.dialog-stage { display: grid; place-items: center; width: min(100%, 18rem); margin-inline: auto; aspect-ratio: 3 / 4; }
+.dialog-stage img, .dialog-stage .placeholder { width: 100%; height: 100%; object-fit: contain; }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0 0 .6rem; }
+.carousel-btn {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0;
+  color: var(--ink); font-size: 1.25rem; line-height: 1; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
+}
+.carousel-btn:disabled { opacity: .4; cursor: not-allowed; }
+.carousel-counter { min-width: 3.5rem; color: var(--muted); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.dialog-details { display: grid; grid-template-columns: auto 1fr; gap: .4rem .8rem; margin: 0; padding: 1rem 1.1rem; }
+.dialog-details dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.dialog-details dd { margin: 0; overflow-wrap: anywhere; }
+.dialog-footer { display: flex; justify-content: flex-end; padding: 0 1.1rem 1.1rem; }
+.inquire-btn {
+  padding: .6rem 1rem; color: #fff; font: inherit; font-size: .9rem; font-weight: 700;
+  background: var(--accent); border: 0; border-radius: .65rem; cursor: pointer;
+}
+.inquire-btn:hover { background: var(--accent-dark); }
 .placeholder { background: #eae4d8 url("assets/img/placeholder.svg") center / cover no-repeat; }
 .badge { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; font-size: .75rem; font-weight: 700; line-height: 1.35; white-space: nowrap; border: 1px solid transparent; border-radius: 999px; }
 .badge::before { content: ""; width: .42rem; height: .42rem; background: currentColor; border-radius: 50%; }
