@@ -14,8 +14,8 @@
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">Catálogo abierto</p>
-      <h1>Biblioteca HRZ</h1>
-      <p class="lede">Un solo lugar para explorar los libros de la biblioteca y los artículos del inventario.</p>
+      <h1>Biblioteca Dr. Horacio Raúl Zavala</h1>
+      <p class="lede">Biblioteca e inventario del Dr. Horacio Raúl Zavala.</p>
     </div>
   </header>
 
@@ -28,7 +28,7 @@
       <div class="controls">
         <div class="field">
           <label for="library-search">Buscar por título o autor</label>
-          <input id="library-search" type="search" placeholder="Ej.: Cortázar" autocomplete="off" disabled>
+          <input id="library-search" type="search" placeholder="Ej.: Periodoncia" autocomplete="off" disabled>
         </div>
         <label class="check">
           <input id="library-available" type="checkbox" disabled>
@@ -42,10 +42,10 @@
           <thead>
             <tr>
               <th scope="col">Portada</th>
-              <th scope="col">Título</th>
-              <th scope="col">Autores</th>
-              <th scope="col">Año</th>
-              <th scope="col">Editorial</th>
+              <th scope="col" data-sort="title"><button class="sort-btn" type="button">Título<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-sort="authors"><button class="sort-btn" type="button">Autores<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-sort="year"><button class="sort-btn" type="button">Año<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-sort="publisher"><button class="sort-btn" type="button">Editorial<span class="sort-arrow" aria-hidden="true"></span></button></th>
               <th scope="col">Disponibilidad</th>
             </tr>
           </thead>

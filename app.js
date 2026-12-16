@@ -6,7 +6,7 @@ const ui = {
   inventoryType: $('#inventory-type'), inventoryError: $('#inventory-error'), inventoryGrid: $('#inventory-grid'),
   inventoryEmpty: $('#inventory-empty'),
 };
-const library = { rows: [], emptyRow: null };
+const library = { rows: [], emptyRow: null, sort: { key: null, dir: 'asc' } };
 
 function el(tag, className = '', text) {
   const node = document.createElement(tag);
@@ -163,9 +163,43 @@ function createBookRow(book) {
   return { book, row, haystack: normalizeText(`${book.title} ${book.authors.join(' ')}`) };
 }
 
+function compareBooks(a, b, key, direction) {
+  let result;
+  if (key === 'year' && (a.year === null || b.year === null)) {
+    result = a.year === b.year ? 0 : a.year === null ? 1 : -1;
+  } else {
+    if (key === 'year') result = a.year - b.year;
+    else {
+      const left = key === 'authors' ? a.authors.join(', ') : a[key];
+      const right = key === 'authors' ? b.authors.join(', ') : b[key];
+      result = left.localeCompare(right, 'es', { sensitivity: 'base' });
+    }
+    if (direction === 'desc') result = -result;
+  }
+  return result || a.id - b.id;
+}
+
+function sortLibrary(key) {
+  const sort = library.sort;
+  if (sort.key === key) sort.dir = sort.dir === 'asc' ? 'desc' : 'asc';
+  else { sort.key = key; sort.dir = 'asc'; }
+  library.rows.sort((a, b) => compareBooks(a.book, b.book, sort.key, sort.dir));
+  const fragment = document.createDocumentFragment();
+  library.rows.forEach(({ row }) => fragment.append(row));
+  fragment.append(library.emptyRow);
+  for (const th of document.querySelectorAll('th[data-sort]')) {
+    const active = th.dataset.sort === sort.key;
+    if (active) th.setAttribute('aria-sort', sort.dir === 'asc' ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
+    th.querySelector('.sort-arrow').textContent = active ? (sort.dir === 'asc' ? '▲' : '▼') : '';
+  }
+  ui.libraryBody.replaceChildren(fragment);
+  applyLibraryFilters();
+}
+
 function renderLibrary(books) {
   const fragment = document.createDocumentFragment();
-  const rows = books.map((book) => {
+  const rows = [...books].sort((a, b) => a.id - b.id).map((book) => {
     const entry = createBookRow(book);
     fragment.append(entry.row);
     return entry;
@@ -182,6 +216,8 @@ function renderLibrary(books) {
   library.emptyRow = emptyRow;
   ui.librarySearch.disabled = false;
   ui.libraryAvailable.disabled = false;
+  library.sort = { key: null, dir: 'asc' };
+  sortLibrary('title');
 }
 
 function applyLibraryFilters() {
@@ -272,6 +308,9 @@ function mount(result, errorElement, statusElement, message, render) {
 async function init() {
   ui.librarySearch.addEventListener('input', applyLibraryFilters);
   ui.libraryAvailable.addEventListener('change', applyLibraryFilters);
+  for (const th of document.querySelectorAll('th[data-sort]')) {
+    th.querySelector('.sort-btn').addEventListener('click', () => sortLibrary(th.dataset.sort));
+  }
   ui.inventoryType.addEventListener('change', applyInventoryFilter);
   ui.libraryStatus.textContent = 'Cargando biblioteca…';
   ui.inventoryStatus.textContent = 'Cargando inventario…';

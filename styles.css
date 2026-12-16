@@ -82,6 +82,12 @@ table { width: 100%; min-width: 46rem; text-align: left; border-collapse: collap
 caption { padding: .8rem 1rem; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--line); }
 th, td { padding: .85rem .75rem; vertical-align: top; border-bottom: 1px solid var(--line); }
 thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: #f4eee4; }
+.sort-btn {
+  display: inline-flex; align-items: center; gap: .3rem; padding: .1rem 0; color: inherit;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; border-radius: .2rem; cursor: pointer;
+}
+.sort-btn:hover { color: var(--ink); }
+.sort-arrow { min-width: .7em; font-size: .65rem; }
 .cell-cover, thead th:first-child { width: 64px; }
 .empty-cell { padding: 2rem 1rem; color: var(--muted); text-align: center; }
 .book-cover, .book-cover img, .book-cover .placeholder { width: 64px; height: 96px; }
