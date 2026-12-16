@@ -1,6 +1,2208 @@
 [
-  {"id": 12, "title": "Cien años de soledad", "authors": ["Gabriel García Márquez"], "year": 1967, "publisher": "Sudamericana", "additionalInfo": "Ejemplar de la primera edición, con señaladores y notas marginales a lápiz.", "isAvailable": true, "images": []},
-  {"id": 27, "title": "Rayuela", "authors": ["Julio Cortázar"], "year": 1963, "publisher": "Alfaguara", "additionalInfo": "Edición conmemorativa de los cincuenta años. Incluye una guía de lectura y el índice de capítulos.", "isAvailable": true, "images": []},
-  {"id": 41, "title": "La invención de Morel", "authors": ["Adolfo Bioy Casares"], "year": 1940, "publisher": "Losada", "additionalInfo": "Prólogo de Jorge Luis Borges. Encuadernación en tapa blanda con leve desgaste en el lomo.", "isAvailable": false, "images": []},
-  {"id": 58, "title": "Antología de la literatura fantástica", "authors": ["Jorge Luis Borges", "Silvina Ocampo", "Adolfo Bioy Casares"], "year": null, "publisher": "Sudamericana", "additionalInfo": "Selección de cuentos fantásticos. Ejemplar sin fecha de edición registrada.", "isAvailable": false, "images": ["assets/img/placeholder.svg", "assets/img/placeholder.svg"]}
+  {
+    "id": 1,
+    "title": "Actualizaciones en cirugía bucal - Volumen II",
+    "authors": [
+      "William B. Irby"
+    ],
+    "year": 1981,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/1-480.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Actualizaciones en odontología - Volumen VI",
+    "authors": [
+      "Henry M. Goldman",
+      "H. William Gilmore",
+      "William B. Irby",
+      "Ralph E. McDonald"
+    ],
+    "year": 1980,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/2-480.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Afecciones de la Articulación Temporomandibular",
+    "authors": [
+      "Laszlo Schwartz"
+    ],
+    "year": 1963,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/3-480.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Altas de prótesis parcial fija",
+    "authors": [
+      "David E. Beaudreau"
+    ],
+    "year": 1978,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/4-480.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Anatomía dental y de cabeza y cuello",
+    "authors": [
+      "Martin J. Dunn",
+      "Cindy Shapiro"
+    ],
+    "year": 1978,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/5-480.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Anatomía Patológica Bucal",
+    "authors": [
+      "Rómulo L. Cabrini"
+    ],
+    "year": 1980,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/6-480.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Anestesia General en la Práctica Dental",
+    "authors": [
+      "Leonard M. Monheim"
+    ],
+    "year": 1962,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/7-480.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Anestesia Local y Control del Dolor en la Práctica Dental",
+    "authors": [
+      "Leonard M. Monheim"
+    ],
+    "year": 1959,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/8-480.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Atlas a Color de Medicina Oral",
+    "authors": [
+      "William R. Tyldesley"
+    ],
+    "year": 1978,
+    "publisher": "Year Book Medical Publishers",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/9-480.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Atlas a color de Periodoncia",
+    "authors": [
+      "Shiro Kinoshita",
+      "C. Rosa Wen"
+    ],
+    "year": 1990,
+    "publisher": "Espaxs",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/10-480.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Atlas de cirugía de cabeza y cuello",
+    "authors": [
+      "José Yoel"
+    ],
+    "year": 1986,
+    "publisher": "Salvat",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/11-480.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Atlas de la Aparatología Ortopédica",
+    "authors": [
+      "Guillermo M. Feijóo"
+    ],
+    "year": 1967,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/12-480.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Atlas de patología clínica de la mucosa bucal y sus indicaciones terapéuticas",
+    "authors": [
+      "Balint J. Orban",
+      "Frank Wentz"
+    ],
+    "year": 1957,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/13-480.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Atlas del tratamiento del parcialmente desdentado",
+    "authors": [
+      "Adalberto D. Rebossio"
+    ],
+    "year": 1957,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/14-480.jpg",
+      "assets/img/books/14-1-480.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Atlas en color de Cirugía Periodontal",
+    "authors": [
+      "Ian M. Waite",
+      "J. D. Strahan"
+    ],
+    "year": 1992,
+    "publisher": "Mosby Year Book",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/15-480.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Atlas en color de Prótesis Parcial Removible",
+    "authors": [
+      "John C. Davenport",
+      "Robin M. Basker",
+      "John R. Heath",
+      "James P. Ralph"
+    ],
+    "year": 1992,
+    "publisher": "Mosby Year Book",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/16-480.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Bacteriología para profesionales y estudiantes de odontología",
+    "authors": [
+      "Emilio Ferré"
+    ],
+    "year": 1959,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/17-480.jpg"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Cirugía Bucal - Quinta Edición - Tomo I",
+    "authors": [
+      "G. A. Ries Centeno"
+    ],
+    "year": 1957,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/18-480.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Cirugía Bucal - Quinta Edición - Tomo II",
+    "authors": [
+      "G. A. Ries Centeno"
+    ],
+    "year": 1957,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/19-480.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Cirugía Bucal - Tomo I",
+    "authors": [
+      "Kurt H. Thoma"
+    ],
+    "year": 1955,
+    "publisher": "UTEHA",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/20-480.jpg"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Cirugía Bucal - Tomo II",
+    "authors": [
+      "Kurt H. Thoma"
+    ],
+    "year": 1955,
+    "publisher": "UTEHA",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/21-480.jpg"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Cirugía Bucal Preprotética",
+    "authors": [
+      "Thomas J. Starshak"
+    ],
+    "year": 1974,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/22-480.jpg",
+      "assets/img/books/22-1-480.jpg"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Cirugía Bucal y Maxilo-facial",
+    "authors": [
+      "Daniel M. Laskin"
+    ],
+    "year": 1987,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/23-480.jpg"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Cirugía Bucal y Maxilofacial Pediátrica",
+    "authors": [
+      "Bruce Sanders"
+    ],
+    "year": 1984,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/24-480.jpg"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Cirugía Bucodental y Atlas detallado de técnica quirúrgica - Tomo I",
+    "authors": [
+      "W. Harry Archer"
+    ],
+    "year": 1958,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/25-480.jpg"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Cirugía Bucodental y Atlas detallado de técnica quirúrgica - Tomo II",
+    "authors": [
+      "W. Harry Archer"
+    ],
+    "year": 1958,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/26-480.jpg",
+      "assets/img/books/26-1-480.jpg",
+      "assets/img/books/26-2-480.jpg"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Cirugía de Cabeza y Cuello",
+    "authors": [
+      "Robert A. Wise",
+      "Harvey W. Baker"
+    ],
+    "year": 1959,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/27-480.jpg"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Cirugía de las Infecciones Maxilares y Perimaxilares - Clínica y Tratamiento",
+    "authors": [
+      "Jose Yoel",
+      "Eldo A. Bilesio"
+    ],
+    "year": 1955,
+    "publisher": "Bibliográfica Argentina",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/28-480.jpg"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Cirugía Odontomaxilar - Primera Parte",
+    "authors": [
+      "Tratado de Odontología"
+    ],
+    "year": 1946,
+    "publisher": "Ediar",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/29-480.jpg"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Cirugía Odontomaxilar - Segunda Parte",
+    "authors": [
+      "Tratado de Odontología - Ciro Durante Avellanal"
+    ],
+    "year": 1949,
+    "publisher": "Ediar",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/30-480.jpg"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Clareamiento Dental",
+    "authors": [
+      "Luiz Narciso Baratieri"
+    ],
+    "year": 1994,
+    "publisher": "Quintessence Books",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/31-480.jpg"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Clínica de Operatoria Dental",
+    "authors": [
+      "Nicolás Parula"
+    ],
+    "year": 1975,
+    "publisher": "ODA",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/32-480.jpg"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Clínicas Odontológicas de Norteamérica - Volumen 1 : Dolor",
+    "authors": [
+      "Clínicas Odontológicas de Norteamérica"
+    ],
+    "year": 1978,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/33-480.jpg"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Clínicas Odontológicas de Norteamérica - Volumen 2: Odontología restauradora y perodoncia: relaciones recíprocas",
+    "authors": [
+      "Clínicas Odontológicas de Norteamérica"
+    ],
+    "year": 1980,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/34-480.jpg"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Clínicas Odontológicas de Norteamérica - Volumen 3: Implantes",
+    "authors": [
+      "Clínicas Odontológicas de Norteamérica"
+    ],
+    "year": 1980,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/35-480.jpg"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Coloratlas: Oclusión y Maloclusión",
+    "authors": [
+      "Alison P. Howat",
+      "Nicholas J. Capp",
+      "N. Vicent J. Barrett"
+    ],
+    "year": 1992,
+    "publisher": "Mosby Year Book",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/36-480.jpg"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Cómo encarar el diseño en prótesis pracial removible - Manual de Consulta",
+    "authors": [
+      "Jorge I. Macagno"
+    ],
+    "year": 1980,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/37-480.jpg"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Conceptos Esenciales de Periodoncia",
+    "authors": [
+      "Elizabeth A. Pawlak",
+      "Philip M. Hoag"
+    ],
+    "year": 1978,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/38-480.jpg"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Conceptos Fundamentales de Endoimplantología",
+    "authors": [
+      "Carlos Perron"
+    ],
+    "year": 1967,
+    "publisher": "Artes Gráficas Soler",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/39-480.jpg"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Controversias en Odontología (Odontología Clínica de Norteamérica - Serie IV - Volumen 12)",
+    "authors": [
+      "Sumter S. Arnim"
+    ],
+    "year": 1961,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/40-480.jpg"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Diagnóstico radiológico Dental y Bucal",
+    "authors": [
+      "A. C. W. Hutchinson"
+    ],
+    "year": 1956,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/41-480.jpg"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Diccionario Práctico de Urgencias Médicas del Adulto",
+    "authors": [
+      "A. Cenac",
+      "E. Dournon",
+      "L. Bars"
+    ],
+    "year": 1982,
+    "publisher": "Toray - Masson",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/42-480.jpg"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Disfunción Temporomandibular y Equilibración Oclusal - 2da. Edición",
+    "authors": [
+      "Nathan Allen Shore"
+    ],
+    "year": 1983,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/43-480.jpg"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Disminución en Fracasos en Prótesis / Odontología para Impedidos (Odontología Clínica de Norteamérica - Serie ?? - Volumen ??)",
+    "authors": [
+      "S. Howard Payne",
+      "Manuel M. Album"
+    ],
+    "year": 1961,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/44-480.jpg"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "El SIDA En la Cavidad Bucal",
+    "authors": [
+      "Deborah Greenspan",
+      "John S. Greenspan",
+      "Jens J. Pindborg",
+      "Morten Schiodt"
+    ],
+    "year": 1990,
+    "publisher": "Actualidades Médico Odontológicas Latinoamérica",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/45-480.jpg"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Electrocirugía en la práctica dental",
+    "authors": [
+      "Herman S. Harris"
+    ],
+    "year": 1979,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/46-480.jpg"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Emergencias en Odontología",
+    "authors": [
+      "Frank M. McCarthy"
+    ],
+    "year": 1971,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/47-480.jpg"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Endodoncia",
+    "authors": [
+      "Samuel Luks"
+    ],
+    "year": 1978,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/48-480.jpg"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Endodoncia - Tercera Edición",
+    "authors": [
+      "Oscar A. Maisto"
+    ],
+    "year": 1978,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/49-480.jpg"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Endodoncia Clínica y Quirúrgica - Fundamentos de la práctica odontológica",
+    "authors": [
+      "Alfred L. Frank",
+      "James H. S. Simon",
+      "Marwan Abou-Rass",
+      "Dudley H. Glick"
+    ],
+    "year": 1988,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/50-480.jpg"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Enfermedades de la Boca - Tomo I: Semiología y Propedéutica Clínica",
+    "authors": [
+      "David Grinspan"
+    ],
+    "year": 1975,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/51-480.jpg"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Enfermedades de la Boca - Tomo IV: Tumores - Primera Parte",
+    "authors": [
+      "David Grinspan"
+    ],
+    "year": 1982,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/52-480.jpg"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Enfermedades de la Boca - Tomo V: Tumores - Segunda Parte",
+    "authors": [
+      "David Grinspan"
+    ],
+    "year": 1984,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/53-480.jpg"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "Ética en Medicina",
+    "authors": [
+      "Augusto León C."
+    ],
+    "year": 1973,
+    "publisher": "Científico-Médica",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/54-480.jpg"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Evaluación, diagnóstico y tratamiento de Problemas Oclusales",
+    "authors": [
+      "Peter E. Dawson"
+    ],
+    "year": 1977,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/55-480.jpg",
+      "assets/img/books/55-1-480.jpg"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Extracción del Tercer Molar - Tipos y técnica",
+    "authors": [
+      "Soichiro Asanami",
+      "Yasunori Kasazaki"
+    ],
+    "year": 1992,
+    "publisher": "Doyma",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/56-480.jpg"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Farmacología - 6. Quimioterapia",
+    "authors": [
+      "Guías Teórico-Prácticas"
+    ],
+    "year": 1980,
+    "publisher": "Toray",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/57-480.jpg"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Farmacología Odontológica",
+    "authors": [
+      "Pablo Bazerque"
+    ],
+    "year": 1978,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/58-480.jpg",
+      "assets/img/books/58-1-480.jpg",
+      "assets/img/books/58-2-480.jpg"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Fisiología de la Oclusión y Rehabilitación",
+    "authors": [
+      "Ulf Posselt"
+    ],
+    "year": 1964,
+    "publisher": "Beta",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/59-480.jpg"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Fisiología Humana",
+    "authors": [
+      "Arthur C. Guyton"
+    ],
+    "year": 1960,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/60-480.jpg"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "Fundamentos de enfermería quirúrgica e instrumentación",
+    "authors": [
+      "Mario Gandsas"
+    ],
+    "year": 1982,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/61-480.jpg"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Implantes Dentales",
+    "authors": [
+      "Charles A. Babbush"
+    ],
+    "year": 1993,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/62-480.jpg"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "Implantes Endodónticos Intraóseos con Injertos Dentarios y Casos de Rehabilitación con Implantes - Segunda Edición",
+    "authors": [
+      "Arakdi Ángel Ritacco"
+    ],
+    "year": 1979,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/63-480.jpg"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "Implantes Inmediatos Transalveolares",
+    "authors": [
+      "Victor Salagaray Lamberti"
+    ],
+    "year": 1992,
+    "publisher": "Biomedical Function",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/64-480.jpg"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "Implantes odontológicos",
+    "authors": [
+      "Raphaël Cherchève"
+    ],
+    "year": 1985,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/65-480.jpg"
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Implantes Sub Periósticos Totais dos Maxilares",
+    "authors": [
+      "Jose Alves de Souza"
+    ],
+    "year": 1976,
+    "publisher": "Iguaçu",
+    "additionalInfo": "En idioma portugués",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/66-480.jpg"
+    ]
+  },
+  {
+    "id": 67,
+    "title": "Implantología Integral - Clínica Cirugía Prótesis",
+    "authors": [
+      "Eduardo Oscar Gurfinkel"
+    ],
+    "year": 1991,
+    "publisher": "Científica Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/67-480.jpg"
+    ]
+  },
+  {
+    "id": 68,
+    "title": "Implantología Oral - Atlas color",
+    "authors": [
+      "Francisco Mantilla"
+    ],
+    "year": 1985,
+    "publisher": "Catálogo Científico",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/68-480.jpg"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "Incrustaciones, coronas y puentes - Atlas de Procedimientos Clínicos",
+    "authors": [
+      "Charles Jay Miller"
+    ],
+    "year": 1966,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/69-480.jpg"
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Interpretación Radiológica Intrabucal",
+    "authors": [
+      "Robert P. Langlais",
+      "Myron J. Kasle"
+    ],
+    "year": 1981,
+    "publisher": "El Manual Moderno",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/70-480.jpg"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "Introducción a la Clínica Odonto-Estomatológica",
+    "authors": [
+      "Luciano Lebourg",
+      "Mauricio Hénault"
+    ],
+    "year": 1960,
+    "publisher": "Progrental",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/71-480.jpg"
+    ]
+  },
+  {
+    "id": 72,
+    "title": "La Enfermera en cirugía - Actividad en el quirófano",
+    "authors": [
+      "Mario Gandsas"
+    ],
+    "year": 1974,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/72-480.jpg"
+    ]
+  },
+  {
+    "id": 73,
+    "title": "La oclusión en odontología restauradora - Técnica y Teoría",
+    "authors": [
+      "Martin D. Gross"
+    ],
+    "year": 1986,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/73-480.jpg"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "La prótesis parcial removible en la práctica diaria",
+    "authors": [
+      "Ernest Mallat Desplats"
+    ],
+    "year": 1986,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/74-480.jpg"
+    ]
+  },
+  {
+    "id": 75,
+    "title": "Lesiones Dentarias Traumáticas",
+    "authors": [
+      "Jens O. Andreasen",
+      "Frances M. Andreasen"
+    ],
+    "year": 1990,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/75-480.jpg"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Lesiones traumáticas de los dientes - 3ª Edición",
+    "authors": [
+      "Jens O. Andreasen"
+    ],
+    "year": 1984,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/76-480.jpg"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Los tratamientos en Ortopedia Funcional",
+    "authors": [
+      "Guillermo M. Feijóo"
+    ],
+    "year": 1965,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/77-480.jpg"
+    ]
+  },
+  {
+    "id": 78,
+    "title": "Manual de anestesia local en odontología",
+    "authors": [
+      "Winthrop"
+    ],
+    "year": null,
+    "publisher": "Winthrop",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/78-480.jpg"
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Manual de Implantodontia",
+    "authors": [
+      "Eloy Borgo"
+    ],
+    "year": 1970,
+    "publisher": "SOLAIAT",
+    "additionalInfo": "En idioma portugués",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/79-480.jpg"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "Manual de periodontología clínica",
+    "authors": [
+      "Howard L. Ward",
+      "Marvin Simring"
+    ],
+    "year": 1975,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/80-480.jpg"
+    ]
+  },
+  {
+    "id": 81,
+    "title": "Materiales en la Odontología Clínica",
+    "authors": [
+      "D.F. Williams",
+      "J. Cunningham"
+    ],
+    "year": 1982,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/81-480.jpg"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "Método y técnicas de la investigación clínica",
+    "authors": [
+      "Pablo Bazerque",
+      "Jose Tessler"
+    ],
+    "year": 1982,
+    "publisher": "Toray",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/82-480.jpg"
+    ]
+  },
+  {
+    "id": 83,
+    "title": "Métodos Clínicos en Rehabilitación Bucal",
+    "authors": [
+      "Carlos Ripol G."
+    ],
+    "year": 1961,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/83-480.jpg",
+      "assets/img/books/83-1-480.jpg",
+      "assets/img/books/83-2-480.jpg"
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Oclusión",
+    "authors": [
+      "Sigurd P. Ramfjord",
+      "Major M. Ash Jr."
+    ],
+    "year": 1968,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/84-480.jpg"
+    ]
+  },
+  {
+    "id": 85,
+    "title": "Oclusión & Rehabilitación",
+    "authors": [
+      "Vartan Behsnilian"
+    ],
+    "year": 1971,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/85-480.jpg"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "Odontología Operatoria",
+    "authors": [
+      "Louis C. Schultz",
+      "Gerald T. Charbeneau",
+      "Robert E. Doerr",
+      "Charles B. Cartwright",
+      "Frank W. Comstock",
+      "Fred W. Kahler Jr",
+      "Ross D. Margeson",
+      "Donald L. Hellman",
+      "Daniel T. Snyder"
+    ],
+    "year": 1969,
+    "publisher": "Interamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/86-480.jpg"
+    ]
+  },
+  {
+    "id": 87,
+    "title": "Odontología para niños - Cuarta edición",
+    "authors": [
+      "John Charles Brauer",
+      "Roy L. Lindahl",
+      "William W. Demeritt",
+      "Maury Massler",
+      "L. B. Higley",
+      "Isaac Schour"
+    ],
+    "year": 1960,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/87-480.jpg"
+    ]
+  },
+  {
+    "id": 88,
+    "title": "Odontología Pediátrica",
+    "authors": [
+      "M. Michael Cohen"
+    ],
+    "year": 1958,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/88-480.jpg"
+    ]
+  },
+  {
+    "id": 89,
+    "title": "Odontología Pediátrica y del Adolescente - 5ta. Edición",
+    "authors": [
+      "Ralph E. McDonald",
+      "David R. Avery"
+    ],
+    "year": 1990,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/89-480.jpg"
+    ]
+  },
+  {
+    "id": 90,
+    "title": "Odontología Preventiva en Acción",
+    "authors": [
+      "Simon Katz",
+      "James L. McDonald Jr.",
+      "George K. Stookey"
+    ],
+    "year": 1975,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/90-480.jpg"
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Odontología Restauradora Adhesiva",
+    "authors": [
+      "Robert L. Ibsen",
+      "Kris Neville"
+    ],
+    "year": 1977,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/91-480.jpg"
+    ]
+  },
+  {
+    "id": 92,
+    "title": "Operatoria Dental - Modernas Cavidades",
+    "authors": [
+      "Araldo Angel Ritacco"
+    ],
+    "year": 1962,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/92-480.jpg"
+    ]
+  },
+  {
+    "id": 93,
+    "title": "Ortopedia Funcional de los Maxilares",
+    "authors": [
+      "K. Häupl",
+      "W.J. Grossmann",
+      "P. Clarkson"
+    ],
+    "year": 1955,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/93-480.jpg"
+    ]
+  },
+  {
+    "id": 94,
+    "title": "Paradontología",
+    "authors": [
+      "Henri Petit"
+    ],
+    "year": 1971,
+    "publisher": "Toray - Masson",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/94-480.jpg"
+    ]
+  },
+  {
+    "id": 95,
+    "title": "Patología Bucal - Segunda Edición",
+    "authors": [
+      "S. N. Bhaskar"
+    ],
+    "year": 1975,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/95-480.jpg"
+    ]
+  },
+  {
+    "id": 96,
+    "title": "Periodoncia en la tradición de Orban y Gottlieb",
+    "authors": [
+      "Daniel A. Grant",
+      "Irving B. Stern",
+      "Frank G. Everett"
+    ],
+    "year": 1984,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/96-480.jpg"
+    ]
+  },
+  {
+    "id": 97,
+    "title": "Periodoncia: Patología y diagnóstico de las enfermedades periodontales",
+    "authors": [
+      "Fermín A. Carranza (h.)",
+      "Juan A. Carraro"
+    ],
+    "year": 1978,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/97-480.jpg"
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Periodontología Clínica",
+    "authors": [
+      "Irving Glickman"
+    ],
+    "year": 1954,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/98-480.jpg"
+    ]
+  },
+  {
+    "id": 99,
+    "title": "Periodontología Clínica",
+    "authors": [
+      "Jan Lindhe"
+    ],
+    "year": 1986,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/99-480.jpg"
+    ]
+  },
+  {
+    "id": 100,
+    "title": "Periodontología y Periodoncia",
+    "authors": [
+      "Ramfjord Ash"
+    ],
+    "year": 1982,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/100-480.jpg"
+    ]
+  },
+  {
+    "id": 101,
+    "title": "Práctica de la Implantología: 20 años de experiencia en implantología endoósea",
+    "authors": [
+      "Antonio Borrell Ribas"
+    ],
+    "year": 1985,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/101-480.jpg",
+      "assets/img/books/101-1-480.jpg"
+    ]
+  },
+  {
+    "id": 102,
+    "title": "Práctica moderna de prótesis de coronas y puentes",
+    "authors": [
+      "John F. Johnston",
+      "Ralph W. Phillips",
+      "Roland W. Dykema"
+    ],
+    "year": 1979,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/102-480.jpg",
+      "assets/img/books/102-1-480.jpg",
+      "assets/img/books/102-2-480.jpg"
+    ]
+  },
+  {
+    "id": 103,
+    "title": "Pre y Postoperatorio: Normal y Patológico - Tomo 1",
+    "authors": [
+      "Ernesto Katz y colaboradores"
+    ],
+    "year": 1971,
+    "publisher": "Eudeba",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/103-480.jpg"
+    ]
+  },
+  {
+    "id": 104,
+    "title": "Pre y Postoperatorio: Normal y Patológico - Tomo 2",
+    "authors": [
+      "Ernesto Katz y colaboradores"
+    ],
+    "year": 1971,
+    "publisher": "Eudeba",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/104-480.jpg"
+    ]
+  },
+  {
+    "id": 105,
+    "title": "Problemas de la Infección Focal Dental",
+    "authors": [
+      "Hermann Mathis"
+    ],
+    "year": 1957,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/105-480.jpg"
+    ]
+  },
+  {
+    "id": 106,
+    "title": "Procedimientos en Cirugía Bucal",
+    "authors": [
+      "Edmundo Batres Ledon"
+    ],
+    "year": 1980,
+    "publisher": "Compañía Editorial Continental",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/106-480.jpg"
+    ]
+  },
+  {
+    "id": 107,
+    "title": "Prostodoncia Tomo I: Conceptos generales",
+    "authors": [
+      "Carlos Ripol G."
+    ],
+    "year": 1976,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/107-480.jpg"
+    ]
+  },
+  {
+    "id": 108,
+    "title": "Prostodoncia Tomo II: Métodos Clínicos",
+    "authors": [
+      "Carlos Ripol G."
+    ],
+    "year": 1977,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/108-480.jpg"
+    ]
+  },
+  {
+    "id": 109,
+    "title": "Prostodoncia Tomo III: Procedimientos de laboratorio",
+    "authors": [
+      "Carlos Ripol G."
+    ],
+    "year": 1978,
+    "publisher": "-",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/109-480.jpg"
+    ]
+  },
+  {
+    "id": 110,
+    "title": "Prótesis a Placa - Sexta Edición",
+    "authors": [
+      "Pedro Saizar"
+    ],
+    "year": 1958,
+    "publisher": "Progrental",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/110-480.jpg"
+    ]
+  },
+  {
+    "id": 111,
+    "title": "Prótesis Fija",
+    "authors": [
+      "Keith R. Thayer"
+    ],
+    "year": 1987,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/111-480.jpg"
+    ]
+  },
+  {
+    "id": 112,
+    "title": "Prótesis Parcial removible según McCracken - Versión de la sexta edición",
+    "authors": [
+      "Davis Henderson",
+      "Victor L. Steffel"
+    ],
+    "year": 1985,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/112-480.jpg",
+      "assets/img/books/112-1-480.jpg"
+    ]
+  },
+  {
+    "id": 113,
+    "title": "Prótesis Periodontal - Tomo I",
+    "authors": [
+      "Arthur Grieder",
+      "William R. Cinotti"
+    ],
+    "year": 1973,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/113-480.jpg",
+      "assets/img/books/113-1-480.jpg"
+    ]
+  },
+  {
+    "id": 114,
+    "title": "Prótesis Periodontal - Tomo II",
+    "authors": [
+      "Arthur Grieder",
+      "William R. Cinotti"
+    ],
+    "year": 1973,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": []
+  },
+  {
+    "id": 115,
+    "title": "Prótesis Tejido - integradas: La Oseointegración en la Odontología Clínica",
+    "authors": [
+      "Per-Ingvar Brånemark",
+      "George A. Zarb",
+      "Tomas Albrektsson"
+    ],
+    "year": 1987,
+    "publisher": "Quintessence Books",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/115-480.jpg"
+    ]
+  },
+  {
+    "id": 116,
+    "title": "Radiología Odontológica",
+    "authors": [
+      "Recaredo A. Gomez Mattaldi"
+    ],
+    "year": 1968,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/116-480.jpg"
+    ]
+  },
+  {
+    "id": 117,
+    "title": "Reimplantación y Trasplante en Odontología",
+    "authors": [
+      "Jens O. Andreasen"
+    ],
+    "year": 1992,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/117-480.jpg"
+    ]
+  },
+  {
+    "id": 118,
+    "title": "Shock y Medio Interno",
+    "authors": [
+      "Sociedad de Cirugía de Rosario"
+    ],
+    "year": 1970,
+    "publisher": "La Médica",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/118-480.jpg"
+    ]
+  },
+  {
+    "id": 119,
+    "title": "Shock y otras formas de insuficiencia circulatoria aguda",
+    "authors": [
+      "C. Silva",
+      "W. Venturino"
+    ],
+    "year": 1969,
+    "publisher": "Oficina del Libro",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/119-480.jpg"
+    ]
+  },
+  {
+    "id": 120,
+    "title": "Simposio sobre emergencias en la práctica odontológica (Odontología Clínica de Norteamérica - Serie IX - Volumen 27)",
+    "authors": [
+      "Frank M. McCarthy"
+    ],
+    "year": 1970,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/120-480.jpg"
+    ]
+  },
+  {
+    "id": 121,
+    "title": "Técnica de grabado ácido en prótesis de puentes - \"Puente de Maryland\"",
+    "authors": [
+      "Richard Simonsen",
+      "Van Thompson",
+      "Gerald Barrack"
+    ],
+    "year": 1984,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/121-480.jpg"
+    ]
+  },
+  {
+    "id": 122,
+    "title": "Técnica de Operatoria Dental",
+    "authors": [
+      "Nicolás Parula"
+    ],
+    "year": 1976,
+    "publisher": "ODA",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/122-480.jpg",
+      "assets/img/books/122-1-480.jpg"
+    ]
+  },
+  {
+    "id": 123,
+    "title": "Temas de Odontología Pediátrica",
+    "authors": [
+      "Samuel Leyt"
+    ],
+    "year": 1966,
+    "publisher": "Odonto",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/123-480.jpg",
+      "assets/img/books/123-1-480.jpg"
+    ]
+  },
+  {
+    "id": 124,
+    "title": "Terapéutica Odontológica Aceptada - 39º edición",
+    "authors": [
+      "American Dental Association"
+    ],
+    "year": 1985,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/124-480.jpg"
+    ]
+  },
+  {
+    "id": 125,
+    "title": "Terapéutica Periodontal Práctica (Odontología Clínica de Norteamérica - Serie IV - Volumen 10)",
+    "authors": [
+      "Irving Glickman"
+    ],
+    "year": 1961,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/125-480.jpg"
+    ]
+  },
+  {
+    "id": 126,
+    "title": "Tratado de Periodoncia - Tomo I",
+    "authors": [
+      "Samuel Charles Miller"
+    ],
+    "year": 1954,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/126-480.jpg"
+    ]
+  },
+  {
+    "id": 127,
+    "title": "Tratado de Periodoncia - Tomo II",
+    "authors": [
+      "Samuel Charles Miller"
+    ],
+    "year": 1954,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/127-480.jpg"
+    ]
+  },
+  {
+    "id": 128,
+    "title": "Tratamiento del desdentado total",
+    "authors": [
+      "H. O. Capusselli",
+      "T. Schvartz"
+    ],
+    "year": 1973,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/128-480.jpg"
+    ]
+  },
+  {
+    "id": 129,
+    "title": "Tratamiento quirúrgico de las anomalías de desarrollo de los maxilares",
+    "authors": [
+      "Edward C. Hinds",
+      "John N. Kent"
+    ],
+    "year": 1974,
+    "publisher": "Labor",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/129-480.jpg"
+    ]
+  },
+  {
+    "id": 130,
+    "title": "Tratamiento Quirúrgico de los Traumatismos de la Cara",
+    "authors": [
+      "Varaztad Hovhannes Kazanjian",
+      "John Marquis Converse"
+    ],
+    "year": 1952,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/130-480.jpg"
+    ]
+  },
+  {
+    "id": 131,
+    "title": "Vademécum de drogas de uso terapéutico",
+    "authors": [
+      "P.R. Vademécum"
+    ],
+    "year": 2005,
+    "publisher": "Clyna",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": []
+  },
+  {
+    "id": 132,
+    "title": "Vademécum de medicamentos de uso en la Argentina - 13ª edición",
+    "authors": [
+      "P.R. Vademécum"
+    ],
+    "year": 2005,
+    "publisher": "Clyna",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/132-480.jpg"
+    ]
+  },
+  {
+    "id": 133,
+    "title": "Rehabilitación bucal total en la práctica diaria",
+    "authors": [
+      "Elliot Feinberg"
+    ],
+    "year": 1975,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/133-480.jpg",
+      "assets/img/books/133-1-480.jpg",
+      "assets/img/books/133-2-480.jpg"
+    ]
+  },
+  {
+    "id": 134,
+    "title": "Procedimientos clínicos en Rehabilitación oclusal",
+    "authors": [
+      "S. Charles Brecker"
+    ],
+    "year": 1961,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/134-480.jpg",
+      "assets/img/books/134-1-480.jpg",
+      "assets/img/books/134-2-480.jpg"
+    ]
+  },
+  {
+    "id": 135,
+    "title": "Terapeutica de los conductos radiculares",
+    "authors": [
+      "Louis I. Grossman"
+    ],
+    "year": 1959,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/135-480.jpg",
+      "assets/img/books/135-1-480.jpg"
+    ]
+  },
+  {
+    "id": 136,
+    "title": "Economía dental",
+    "authors": [
+      "Marcelo Friedenthal"
+    ],
+    "year": 1955,
+    "publisher": "Progrental",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/136-480.jpg",
+      "assets/img/books/136-1-480.jpg"
+    ]
+  },
+  {
+    "id": 137,
+    "title": "Prostodoncia de coronas y puentes",
+    "authors": [
+      "D. N. Allan",
+      "P. C. Foreman"
+    ],
+    "year": 1987,
+    "publisher": "Panamericana",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/137-480.jpg",
+      "assets/img/books/137-1-480.jpg",
+      "assets/img/books/137-2-480.jpg"
+    ]
+  },
+  {
+    "id": 138,
+    "title": "Bases para una implantología segura",
+    "authors": [
+      "Fernando M. López Rubín",
+      "Hernán A. López Rubín"
+    ],
+    "year": 1996,
+    "publisher": "Actualidades Médico Odontológicas Latinoamérica",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/138-480.jpg",
+      "assets/img/books/138-1-480.jpg"
+    ]
+  },
+  {
+    "id": 139,
+    "title": "I. Endodoncia / II. Terapéutica oral (Odontología Clínica de Norteamérica - Serie VII - Volumen 20)",
+    "authors": [
+      "L.C. Alexander",
+      "Lyman E. Francis"
+    ],
+    "year": null,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/139-480.jpg",
+      "assets/img/books/139-1-480.jpg",
+      "assets/img/books/139-2-480.jpg"
+    ]
+  },
+  {
+    "id": 140,
+    "title": "Anatomía y fisiología patológicas del órgano bucal - Segunda edición",
+    "authors": [
+      "Esther Caramés de Aprile"
+    ],
+    "year": 1970,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/140-480.jpg",
+      "assets/img/books/140-1-480.jpg"
+    ]
+  },
+  {
+    "id": 141,
+    "title": "Preparación del periodonto para la odontología restauradora",
+    "authors": [
+      "Paul A. Fugazzotto"
+    ],
+    "year": 1990,
+    "publisher": "Actualidades Médico Odontológicas Latinoamérica",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/141-480.jpg",
+      "assets/img/books/141-1-480.jpg"
+    ]
+  },
+  {
+    "id": 142,
+    "title": "Psicosomática e Hipnodoncia (Hipnotismo en odontología) - Segunda edición",
+    "authors": [
+      "Andrew E. McDonald"
+    ],
+    "year": 1959,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/142-480.jpg",
+      "assets/img/books/142-1-480.jpg",
+      "assets/img/books/142-2-480.jpg"
+    ]
+  },
+  {
+    "id": 143,
+    "title": "Urgencias médicas en Odontología",
+    "authors": [
+      "Jorge Alberto Oribe",
+      "Juan R. Hertfelt"
+    ],
+    "year": null,
+    "publisher": "C.E.O. (Facultad de Odontología - UBA)",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/143-480.jpg",
+      "assets/img/books/143-1-480.jpg"
+    ]
+  },
+  {
+    "id": 144,
+    "title": "Implantes dentales - Técnicas básicas y avanzadas de laboratorio - Atlas en color",
+    "authors": [
+      "Robert Winkleman",
+      "Kenneth Orth"
+    ],
+    "year": 1994,
+    "publisher": "Espaxs",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/144-480.jpg",
+      "assets/img/books/144-1-480.jpg"
+    ]
+  },
+  {
+    "id": 145,
+    "title": "La enseñanza de la cirugía",
+    "authors": [
+      "Osvaldo H. Mammoni"
+    ],
+    "year": 1972,
+    "publisher": "Eudeba",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/145-480.jpg",
+      "assets/img/books/145-1-480.jpg"
+    ]
+  },
+  {
+    "id": 146,
+    "title": "Regeneración de la Inserción Periodontal en Humanos",
+    "authors": [
+      "Mick R. Dragoo"
+    ],
+    "year": 1983,
+    "publisher": "Compañía Editorial Continental",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/146-480.jpg",
+      "assets/img/books/146-1-480.jpg"
+    ]
+  },
+  {
+    "id": 147,
+    "title": "Homeostásis en el hombre",
+    "authors": [
+      "Stanley Mikal"
+    ],
+    "year": 1969,
+    "publisher": "El Ateneo",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/147-480.jpg",
+      "assets/img/books/147-1-480.jpg"
+    ]
+  },
+  {
+    "id": 148,
+    "title": "Revisión de diagnóstico, medicina bucal, radiología y plan de tratamiento",
+    "authors": [
+      "Norman K. Wood"
+    ],
+    "year": null,
+    "publisher": "Mundi",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/148-480.jpg"
+    ]
+  },
+  {
+    "id": 149,
+    "title": "Anestesiología I",
+    "authors": [
+      "Roberto Owen Elder"
+    ],
+    "year": 1968,
+    "publisher": "Eudeba",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/149-480.jpg",
+      "assets/img/books/149-1-480.jpg"
+    ]
+  },
+  {
+    "id": 150,
+    "title": "Anestesiología II",
+    "authors": [
+      "Roberto Owen Elder"
+    ],
+    "year": 1968,
+    "publisher": "Eudeba",
+    "additionalInfo": "",
+    "isAvailable": true,
+    "images": [
+      "assets/img/books/150-480.jpg",
+      "assets/img/books/150-1-480.jpg"
+    ]
+  }
 ]
