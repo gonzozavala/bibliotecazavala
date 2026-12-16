@@ -58,7 +58,7 @@ function createBookRow(book) {
   extra.append(el('p', '', book.additionalInfo || 'Sin información adicional.'));
   if (book.images.length) {
     const gallery = el('div', 'gallery');
-    book.images.forEach((src) => gallery.append(createImage(src, alt, 56, 84)));
+    book.images.forEach((src) => gallery.append(createImage(src.replace('-480', '-1200'), alt, 56, 84)));
     extra.append(gallery);
   }
   const details = el('details');

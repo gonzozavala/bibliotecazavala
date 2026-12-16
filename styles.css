@@ -87,6 +87,7 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .book-cover, .book-cover img, .book-cover .placeholder { width: 64px; height: 96px; }
 .book-cover img, .book-cover .placeholder, .gallery img, .gallery .placeholder { border-radius: .35rem; }
 .book-title { display: block; font-size: 1rem; line-height: 1.35; }
+.book-title, .book-authors, .book-publisher, .book-extra p { overflow-wrap: anywhere; }
 .book-authors { color: var(--ink); }
 .book-year, .book-publisher { color: var(--muted); }
 details { margin-top: .3rem; font-weight: 400; }
