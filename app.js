@@ -84,11 +84,25 @@ function createBookDialog() {
 
 const bookDialog = createBookDialog();
 
+function createDialogImage(src, alt, loader) {
+  const image = Object.assign(document.createElement('img'), { src, alt, width: 1200, height: 1600, loading: 'eager', decoding: 'async' });
+  image.addEventListener('load', () => { image.classList.add('is-loaded'); loader.hidden = true; }, { once: true });
+  image.addEventListener('error', () => { image.remove(); loader.hidden = true; }, { once: true });
+  return image;
+}
+
 function renderDialogImage(book) {
   const total = book.images.length;
   const alt = book.authors.length ? `${book.title} — ${book.authors.join(', ')}` : book.title;
   const src = total ? book.images[bookDialog.index].replace('-480', '-1200') : null;
-  bookDialog.stage.replaceChildren(src ? createImage(src, alt, 1200, 1600) : createPlaceholder());
+  if (!src) bookDialog.stage.replaceChildren(createPlaceholder());
+  else {
+    const loader = Object.assign(el('img', 'loading-element'), { src: 'assets/img/loading/loading-element.gif', alt: '', width: 56, height: 56 });
+    loader.setAttribute('aria-hidden', 'true');
+    const photo = createDialogImage(src, alt, loader);
+    bookDialog.stage.replaceChildren(photo, loader);
+    if (photo.complete) loader.hidden = true;
+  }
   bookDialog.controls.hidden = total < 2;
   bookDialog.counter.textContent = total ? `${bookDialog.index + 1} / ${total}` : '';
   bookDialog.prev.disabled = bookDialog.index === 0;
@@ -316,14 +330,19 @@ async function init() {
   ui.inventoryStatus.textContent = 'Cargando inventario…';
 
   const [booksResult, itemsResult] = await Promise.all([loadCatalog('data/biblioteca.json'), loadCatalog('data/inventario.json')]);
-  mount(booksResult, ui.libraryError, ui.libraryStatus, 'No se pudo cargar la biblioteca. Recarga la página o inténtalo de nuevo más tarde.', (books) => {
-    renderLibrary(books);
-    applyLibraryFilters();
-  });
-  mount(itemsResult, ui.inventoryError, ui.inventoryStatus, 'No se pudo cargar el inventario. Recarga la página o inténtalo de nuevo más tarde.', (items) => {
-    renderInventory(items);
-    applyInventoryFilter();
-  });
+  try {
+    mount(booksResult, ui.libraryError, ui.libraryStatus, 'No se pudo cargar la biblioteca. Recarga la página o inténtalo de nuevo más tarde.', (books) => {
+      renderLibrary(books);
+      applyLibraryFilters();
+    });
+    mount(itemsResult, ui.inventoryError, ui.inventoryStatus, 'No se pudo cargar el inventario. Recarga la página o inténtalo de nuevo más tarde.', (items) => {
+      renderInventory(items);
+      applyInventoryFilter();
+    });
+  } finally {
+    $('#loading')?.remove();
+    $('main').removeAttribute('aria-busy');
+  }
 }
 
 init();
