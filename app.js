@@ -57,7 +57,7 @@ function buildInquiryText(book) {
     `Autor(es): ${book.authors.join(', ')}`,
   ];
   if (book.year !== null) lines.push(`Año: ${book.year}`);
-  lines.push(`Editorial: ${book.publisher}`, `ID: ${book.id}`);
+  lines.push(`Editorial: ${book.publisher}`);
   return lines.join('\n');
 }
 
@@ -168,7 +168,6 @@ const inventoryPresenter = {
       `Categoría: ${item.category}`,
       `Descripción: ${item.description}`,
       `Precio: ${formatItemPrice(item.price)}`,
-      `ID: ${item.id}`,
     ].join('\n');
   },
   subject(item) {
@@ -321,7 +320,7 @@ function closeDetailDialog() {
 
 detailDialog.close.addEventListener('click', closeDetailDialog);
 detailDialog.dialog.addEventListener('click', (event) => {
-  if (event.target === detailDialog.dialog) closeDetailDialog();
+  if (event.target === detailDialog.dialog && detailDialog.formView.hidden) closeDetailDialog();
 });
 detailDialog.dialog.addEventListener('close', () => {
   showDialogDetails();
