@@ -1,6 +1,254 @@
 [
-  {"id": 7, "name": "Cuaderno A5 tapa dura", "description": "Cuaderno cosido de 160 páginas con papel marfil y tapa forrada en tela.", "type": "Papelería", "price": 8500, "isAvailable": true, "images": []},
-  {"id": 15, "name": "Tote bag de la biblioteca", "description": "Bolsa de algodón crudo con estampado serigrafiado y asas reforzadas.", "type": "Textil", "price": 12000, "isAvailable": true, "images": []},
-  {"id": 23, "name": "Lámpara de lectura plegable", "description": "Lámpara LED con brazo articulado, luz cálida y tres niveles de intensidad.", "type": "Iluminación", "price": null, "isAvailable": false, "images": []},
-  {"id": 31, "name": "Sello ex libris", "description": "Sello de goma con entintado automático y diseño de ex libris personalizable.", "type": "Papelería", "price": 6200, "isAvailable": false, "images": []}
+  {
+    "id": 1,
+    "type": "Equipamiento Clínico",
+    "category": "Esterilización",
+    "name": "Estufa Esterilizadora Estuar Digital",
+    "description": "Funciona perfecto, display y frente sanos. Incluye 3 bandejas ranuradas originales (+ 1 bandeja lisa extra).",
+    "price": 525000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/1-1-480.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "Equipamiento Clínico",
+    "category": "Bioseguridad",
+    "name": "Destructor de Agujas Fiorino DAC 3000",
+    "description": "Equipo nacional vigente (110/220V). Muy buen estado estético (se entrega con gaveta limpia).",
+    "price": 360000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/2-1-480.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "Instrumental y Estudiantes",
+    "category": "Prótesis / Oclusión",
+    "name": "Articulador Semiajustable Whip Mix (USA)",
+    "description": "Set completo de 3 piezas (ramas sup./inf. serie 65256 + arco facial WM) en maletín rígido original USA. Falta 1 perillita condilar.",
+    "price": 240000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/3-1-480.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "Instrumental y Estudiantes",
+    "category": "Prótesis / Oclusión",
+    "name": "Articulador Semiajustable Gnatus (Brasil)",
+    "description": "Set completo de 3 piezas (ramas sup./inf. + arco facial) con platina circular y tenedor de mordida.",
+    "price": 190000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/4-1-480.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "Laboratorio y Taller",
+    "category": "Ortodoncia / Lab.",
+    "name": "Soldadora de Micropunto y Fusión",
+    "description": "Completa con electrodos, luz piloto y pedal metálico original.",
+    "price": 185000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/5-1-480.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "Equipamiento Clínico",
+    "category": "Cirugía / Clínica",
+    "name": "Electrobisturí Electrocort 70 SE",
+    "description": "Set 100% completo: unidad central, pedal DIN 5 pines, mango/lápiz y caja de puntas.",
+    "price": 130000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/6-1-480.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "Equipamiento Clínico",
+    "category": "Radiología",
+    "name": "Caja de Revelado Star Ray TF 2000",
+    "description": "Acero inoxidable impecable. 100% completa: 3 vasos internos, filtro rojo, visor superior con luz funcionando y ganchos portaplacas.",
+    "price": 120000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/7-1-480.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "Instrumental y Estudiantes",
+    "category": "Rotatorios",
+    "name": "Contra-ángulo Alemán KaVo (1:1)",
+    "description": "Anillo azul, cabezal 75 (Made in W. Germany, mod. 01-460).",
+    "price": 110000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/8-1-480.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "Laboratorio y Taller",
+    "category": "Prótesis / Lab.",
+    "name": "2 Articuladores Adaptables Traden Mod. B",
+    "description": "Industria Argentina, con manual original y caja de arcos faciales/piezas (requieren limpiar restos de yeso).",
+    "price": 160000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/9-1-480.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "Instrumental y Estudiantes",
+    "category": "Impresión",
+    "name": "Lote de Cubetas Metálicas (Aluminio/Acero)",
+    "description": "Lote grande (15–20+ unidades varias, alemanas Ehricke-Löffel). Esterilizables.",
+    "price": 85000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/10-1-480.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "Laboratorio y Taller",
+    "category": "Laboratorio",
+    "name": "Sierra Eléctrica Proxima Mark I (1974)",
+    "description": "110V (requiere transformador). En caja original, con manual de 1974 y +30 hojas de sierra nuevas.",
+    "price": 85000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/11-1-480.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "Colección y Vintage",
+    "category": "Colección / Higiene",
+    "name": "Teledyne Water Pik Professional System",
+    "description": "220V original. En caja con telgopores, folletos y accesorio Pik Pocket.",
+    "price": 67500,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/12-1-480.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "Laboratorio y Taller",
+    "category": "Laboratorio",
+    "name": "Baño Termostático / Calentador Zapponi",
+    "description": "Industria Argentina (Junín 1015). Enciende luz piloto y calienta perfecto (termostato 40°–100°C).",
+    "price": 60000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/13-1-480.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "Colección y Vintage",
+    "category": "Colección",
+    "name": "Set 2 Detectores de Placa Plak-Chek (1979)",
+    "description": "2 unidades Clairol en caja: 1 completo (linterna sana, espejo, frasco) + 1 para repuesto.",
+    "price": 60000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/14-1-480.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "Instrumental y Estudiantes",
+    "category": "Impresión",
+    "name": "2 Pistolas de Silicona Bayer Dental",
+    "description": "Suizas, completas con émbolos dobles para cartuchos de 50 ml (uso clínico actual).",
+    "price": 50000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/15-1-480.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "Equipamiento Clínico",
+    "category": "Radiología",
+    "name": "Negatoscopio LED TPC XV-100",
+    "description": "Ultradelgado, en caja. Falta fuente estándar de 12V 1A.",
+    "price": 41500,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/16-1-480.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "Instrumental y Estudiantes",
+    "category": "Impresión",
+    "name": "Set Cubetas Xantalgin Tray Set 1 (Bayer)",
+    "description": "Completo (12 cubetas plásticas) en blíster y caja alemana original (esterilización en frío).",
+    "price": 40000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/17-1-480.jpg"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "Equipamiento Clínico",
+    "category": "Esterilización",
+    "name": "Esterilizador a Termoesferas Beiz M40",
+    "description": "Calienta a 250 °C; ideal para desinfección rápida de instrumental chico.",
+    "price": 37500,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/18-1-480.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "type": "Laboratorio y Taller",
+    "category": "Neumática / Taller",
+    "name": "Filtro Regulador de Aire SDPC",
+    "description": "Con manómetro, trampa de agua, filtro auxiliar y manguera.",
+    "price": 30000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/19-1-480.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "type": "Instrumental y Estudiantes",
+    "category": "Cirugía / Instrumental",
+    "name": "Cajas de acero con instrumental quirúrgico",
+    "description": "Cajas metálicas esterilizables con variado instrumental quirúrgico odontológico (incluye elevadores tipo Barry, pinzas, fórceps y herramientas de cirugía). Venta por lote o pieza; consultar por detalle específico mientras se completa el relevamiento individual.",
+    "price": null,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/20-1-480.jpg"
+    ]
+  },
+  {
+    "id": 21,
+    "type": "Colección y Vintage",
+    "category": "Colección / Fotocurado",
+    "name": "Lámpara de Fotocurado Halógena Kulzer Translux",
+    "description": "Unidad clásica alemana (Made in West Germany, 220/240V) completa con su manguera de fibra óptica (con detalle encintado) y pistola aplicadora. Ideal como pieza histórica de vitrina o para repuestos.",
+    "price": 25000,
+    "isAvailable": true,
+    "images": [
+      "assets/img/inventory/21-1-480.jpg"
+    ]
+  }
 ]

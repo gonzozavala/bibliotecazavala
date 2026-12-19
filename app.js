@@ -1,3 +1,5 @@
+import { WEB3FORMS_ACCESS_KEY, CONTACT_ENDPOINT } from './config.js';
+
 const $ = (selector) => document.querySelector(selector);
 
 const ui = {
@@ -46,13 +48,12 @@ function availabilityBadge(isAvailable) {
 
 function buildInquiryText(book) {
   const lines = [
+    'Hola, me interesa este libro:',
     `Título: ${book.title}`,
-    `Autores: ${book.authors.join(', ')}`,
-    `Año: ${book.year ?? '—'}`,
-    `Editorial: ${book.publisher}`,
-    `Disponibilidad: ${book.isAvailable ? 'Disponible' : 'No disponible'}`,
+    `Autor(es): ${book.authors.join(', ')}`,
   ];
-  if (book.additionalInfo) lines.push(`Observaciones: ${book.additionalInfo}`);
+  if (book.year !== null) lines.push(`Año: ${book.year}`);
+  lines.push(`Editorial: ${book.publisher}`, `ID: ${book.id}`);
   return lines.join('\n');
 }
 
@@ -77,9 +78,35 @@ function createBookDialog() {
   const inquire = el('button', 'inquire-btn', 'Me interesa');
   inquire.type = 'button';
   footer.append(inquire);
-  dialog.append(media, details, footer);
+
+  const field = (text, control) => {
+    const label = el('label', 'field');
+    label.append(el('span', '', text), control);
+    return label;
+  };
+  const nombre = Object.assign(el('input'), { name: 'nombre', required: true, maxLength: 100, autocomplete: 'name' });
+  const contacto = Object.assign(el('input'), { name: 'contacto', required: true, maxLength: 100, placeholder: 'mail o celular' });
+  const mensaje = Object.assign(el('textarea'), { name: 'mensaje', required: true, maxLength: 1200 });
+  const botcheck = Object.assign(el('input', 'hp'), { type: 'checkbox', name: 'botcheck', tabIndex: -1, autocomplete: 'off' });
+  const back = el('button', 'back-btn', 'Volver');
+  back.type = 'button';
+  const submit = el('button', 'inquire-btn', 'Enviar consulta');
+  submit.type = 'submit';
+  const actions = el('div', 'form-actions');
+  actions.append(back, submit);
+  const form = el('form', 'inquiry-form');
+  form.noValidate = true;
+  form.append(field('Nombre', nombre), field('Contacto', contacto), field('Mensaje', mensaje), botcheck, actions);
+  const status = el('div', 'form-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  const formView = el('div', 'dialog-form-view');
+  formView.hidden = true;
+  formView.append(form, status);
+
+  dialog.append(media, details, footer, formView);
   document.body.append(dialog);
-  return { dialog, close, stage, controls, prev, next, counter, details, inquire };
+  return { dialog, close, stage, controls, prev, next, counter, details, footer, inquire, form, formView, nombre, contacto, mensaje, botcheck, back, submit, status, requestId: 0, submitting: false };
 }
 
 const bookDialog = createBookDialog();
@@ -89,6 +116,92 @@ function createDialogImage(src, alt, loader) {
   image.addEventListener('load', () => { image.classList.add('is-loaded'); loader.hidden = true; }, { once: true });
   image.addEventListener('error', () => { image.remove(); loader.hidden = true; }, { once: true });
   return image;
+}
+
+function resetInquiry() {
+  bookDialog.requestId += 1;
+  bookDialog.submitting = false;
+  bookDialog.form.hidden = false;
+  bookDialog.submit.disabled = false;
+  bookDialog.nombre.value = '';
+  bookDialog.contacto.value = '';
+  bookDialog.mensaje.value = '';
+  bookDialog.botcheck.checked = false;
+  bookDialog.status.replaceChildren();
+}
+
+function showDialogDetails() {
+  bookDialog.formView.hidden = true;
+  bookDialog.details.hidden = false;
+  bookDialog.footer.hidden = false;
+  resetInquiry();
+}
+
+function showInquiryForm() {
+  resetInquiry();
+  bookDialog.details.hidden = true;
+  bookDialog.footer.hidden = true;
+  bookDialog.formView.hidden = false;
+  bookDialog.mensaje.value = buildInquiryText(bookDialog.book);
+  bookDialog.nombre.focus();
+}
+
+function showInquirySuccess() {
+  const close = el('button', 'inquire-btn', 'Cerrar');
+  close.type = 'button';
+  close.addEventListener('click', closeBookDialog);
+  bookDialog.form.hidden = true;
+  bookDialog.status.replaceChildren(el('p', 'form-success', '¡Gracias! Te vamos a contactar.'), close);
+}
+
+async function submitInquiry(event) {
+  event.preventDefault();
+  if (bookDialog.submitting) return;
+  if (bookDialog.botcheck.checked) {
+    showInquirySuccess();
+    return;
+  }
+  const nombre = bookDialog.nombre.value.trim();
+  const contacto = bookDialog.contacto.value.trim();
+  const mensaje = bookDialog.mensaje.value.trim();
+  bookDialog.nombre.value = nombre;
+  bookDialog.contacto.value = contacto;
+  bookDialog.mensaje.value = mensaje;
+  if (!nombre || !contacto || !mensaje) {
+    bookDialog.form.reportValidity();
+    return;
+  }
+  bookDialog.status.replaceChildren();
+  if (!WEB3FORMS_ACCESS_KEY || !CONTACT_ENDPOINT) {
+    bookDialog.status.textContent = 'formulario no configurado';
+    return;
+  }
+  const book = bookDialog.book;
+  const requestId = ++bookDialog.requestId;
+  bookDialog.submitting = true;
+  bookDialog.submit.disabled = true;
+  try {
+    const response = await fetch(CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Consulta por libro: ${book.title}`,
+        from_name: 'Biblioteca HRZ',
+        nombre, contacto, mensaje, libroId: book.id, botcheck: '',
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || data.success !== true) throw new Error('Web3Forms submission failed');
+    if (bookDialog.requestId === requestId) showInquirySuccess();
+  } catch (error) {
+    if (bookDialog.requestId === requestId) bookDialog.status.textContent = 'No se pudo enviar. Probá de nuevo.';
+  } finally {
+    if (bookDialog.requestId === requestId) {
+      bookDialog.submitting = false;
+      bookDialog.submit.disabled = false;
+    }
+  }
 }
 
 function renderDialogImage(book) {
@@ -113,6 +226,7 @@ function openBookDialog(book, trigger) {
   bookDialog.book = book;
   bookDialog.index = 0;
   bookDialog.opener = trigger;
+  showDialogDetails();
   const fields = [
     ['Título', book.title],
     ['Autores', book.authors.join(', ')],
@@ -124,7 +238,7 @@ function openBookDialog(book, trigger) {
   const list = document.createDocumentFragment();
   fields.forEach(([label, value]) => list.append(el('dt', '', label), el('dd', '', String(value))));
   bookDialog.details.replaceChildren(list);
-  bookDialog.inquire.onclick = () => window.alert(buildInquiryText(book));
+  bookDialog.inquire.onclick = showInquiryForm;
   renderDialogImage(book);
   bookDialog.dialog.showModal();
 }
@@ -147,7 +261,15 @@ bookDialog.close.addEventListener('click', closeBookDialog);
 bookDialog.dialog.addEventListener('click', (event) => {
   if (event.target === bookDialog.dialog) closeBookDialog();
 });
-bookDialog.dialog.addEventListener('close', () => bookDialog.opener?.focus());
+bookDialog.dialog.addEventListener('close', () => {
+  showDialogDetails();
+  bookDialog.opener?.focus();
+});
+bookDialog.form.addEventListener('submit', submitInquiry);
+bookDialog.back.addEventListener('click', () => {
+  showDialogDetails();
+  bookDialog.inquire.focus();
+});
 bookDialog.prev.addEventListener('click', () => moveCarousel(-1));
 bookDialog.next.addEventListener('click', () => moveCarousel(1));
 bookDialog.dialog.addEventListener('keydown', (event) => {

@@ -60,15 +60,15 @@ main { padding-block: 1.75rem 3rem; }
 .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1rem; margin-bottom: 1rem; }
 .field { display: flex; flex: 1 1 16rem; flex-direction: column; gap: .35rem; min-width: 0; }
 .field label, .check { font-size: .84rem; font-weight: 700; }
-.field input, .field select {
+.field input, .field select, .field textarea {
   width: 100%; min-height: 2.9rem; padding: .6rem .8rem; color: var(--ink); font: inherit;
   background: var(--surface); border: 1px solid #b6a995; border-radius: .65rem;
   transition: border-color .15s ease;
 }
-.field input::placeholder { color: #6f6557; opacity: 1; }
-.field input:hover:not(:disabled), .field select:hover:not(:disabled) { border-color: var(--accent); }
+.field input::placeholder, .field textarea::placeholder { color: #6f6557; opacity: 1; }
+.field input:hover:not(:disabled), .field select:hover:not(:disabled), .field textarea:hover:not(:disabled) { border-color: var(--accent); }
 .field select { max-width: 22rem; }
-.field input:disabled, .field select:disabled, .check:has(input:disabled) { cursor: not-allowed; opacity: .6; }
+.field input:disabled, .field select:disabled, .field textarea:disabled, .check:has(input:disabled) { cursor: not-allowed; opacity: .6; }
 .check {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .5rem .9rem;
   background: var(--surface); border: 1px solid #b6a995; border-radius: .65rem; cursor: pointer;
@@ -127,6 +127,18 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .dialog-details dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .dialog-details dd { margin: 0; overflow-wrap: anywhere; }
 .dialog-footer { display: flex; justify-content: flex-end; padding: 0 1.1rem 1.1rem; }
+.dialog-form-view { padding: 1rem 1.1rem; }
+.inquiry-form { display: flex; flex-direction: column; gap: .8rem; }
+.inquiry-form .field { flex: none; font-size: .84rem; font-weight: 700; }
+.inquiry-form textarea { min-height: 7rem; resize: vertical; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.back-btn { padding: .55rem .8rem; color: var(--accent-dark); font: inherit; font-size: .9rem; font-weight: 700; background: none; border: 0; border-radius: .5rem; cursor: pointer; }
+.back-btn:hover { color: var(--ink); }
+.form-status { margin-top: .8rem; color: var(--red); font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status .inquire-btn { margin-top: .75rem; }
+.form-success { margin: 0 0 .75rem; color: var(--green); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .inquire-btn {
   padding: .6rem 1rem; color: #fff; font: inherit; font-size: .9rem; font-weight: 700;
   background: var(--accent); border: 0; border-radius: .65rem; cursor: pointer;
