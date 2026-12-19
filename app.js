@@ -42,6 +42,20 @@ function createBadge(text, variant) {
   return el('span', `badge badge--${variant}`, text);
 }
 
+const inventoryTypeSchemes = {
+  'Equipamiento Clínico': 'clinical',
+  'Instrumental y Estudiantes': 'instrumental',
+  'Laboratorio y Taller': 'lab',
+  'Colección y Vintage': 'vintage',
+};
+
+function createTypeBadge(type) {
+  const badge = createBadge(type, 'type');
+  const scheme = inventoryTypeSchemes[type];
+  if (scheme) badge.classList.add(`badge--type-${scheme}`);
+  return badge;
+}
+
 function availabilityBadge(isAvailable) {
   return createBadge(isAvailable ? 'Disponible' : 'No disponible', isAvailable ? 'yes' : 'no');
 }
@@ -442,7 +456,7 @@ function createInventoryCard(item) {
   const heading = el('h3', 'card-title');
   heading.append(nameButton);
   const badges = el('div', 'card-badges');
-  badges.append(createBadge(item.type, 'type'), createBadge(item.category, 'type'));
+  badges.append(createTypeBadge(item.type), createBadge(item.category, 'type'));
   const body = el('div', 'card-body');
   body.append(heading, badges, el('p', 'card-description', item.description), footer);
   const card = el('article', 'card');

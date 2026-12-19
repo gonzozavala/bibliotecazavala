@@ -152,11 +152,15 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .badge--yes { color: var(--green); background: var(--green-bg); border-color: #b5d8c4; }
 .badge--no { color: var(--red); background: var(--red-bg); border-color: #e8bdb5; }
 .badge--type { color: var(--type); background: var(--type-bg); border-color: #e1cda2; }
+.badge--type-clinical { color: #1d4e6b; background: #e3eff5; border-color: #b7d4e2; }
+.badge--type-instrumental { color: #4b3b78; background: #ece7f7; border-color: #cdc2e6; }
+.badge--type-lab { color: #3f4856; background: #e9edf2; border-color: #c6d0da; }
+.badge--type-vintage { color: #7a2f45; background: #f6e6ec; border-color: #e3bccb; }
 .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .card {
   display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-  transition: box-shadow .18s ease, border-color .18s ease;
+  cursor: pointer; transition: box-shadow .18s ease, border-color .18s ease;
 }
 .card:hover { border-color: #c2b29b; box-shadow: 0 12px 28px rgb(43 38 31 / 11%); }
 .card-media { aspect-ratio: 3 / 2; overflow: hidden; background: #eae4d8; border-bottom: 1px solid var(--line); }
