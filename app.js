@@ -103,7 +103,7 @@ function createDetailDialog() {
     return label;
   };
   const nombre = Object.assign(el('input'), { name: 'nombre', required: true, maxLength: 100, autocomplete: 'name' });
-  const contacto = Object.assign(el('input'), { name: 'contacto', required: true, maxLength: 100, placeholder: 'mail o celular' });
+  const contacto = Object.assign(el('input'), { name: 'contacto', required: true, maxLength: 100, placeholder: 'Email y/o celular' });
   const mensaje = Object.assign(el('textarea'), { name: 'mensaje', required: true, maxLength: 1200 });
   const botcheck = Object.assign(el('input', 'hp'), { type: 'checkbox', name: 'botcheck', tabIndex: -1, autocomplete: 'off' });
   const back = el('button', 'back-btn', 'Volver');
@@ -229,7 +229,7 @@ function showInquirySuccess() {
   close.type = 'button';
   close.addEventListener('click', closeDetailDialog);
   detailDialog.form.hidden = true;
-  detailDialog.status.replaceChildren(el('p', 'form-success', '¡Gracias! Te vamos a contactar.'), close);
+  detailDialog.status.replaceChildren(el('p', 'form-success', 'Gracias! Te contactaré a la brevedad.'), close);
 }
 
 async function submitInquiry(event) {
