@@ -49,6 +49,16 @@ h1, h2, h3 { font-family: var(--serif); }
 }
 .site-header h1 { margin: 0; font-size: clamp(2.25rem, 8vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; }
 .lede { max-width: 44rem; margin: .8rem 0 0; color: #ddd4c5; font-size: clamp(1rem, 2.5vw, 1.12rem); }
+.view-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 44px; margin-top: 1.15rem; padding: .55rem 1rem;
+  color: #f8f3e8; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none;
+  background: rgb(255 255 255 / 10%); border: 1px solid rgb(255 255 255 / 40%); border-radius: .65rem;
+  transition: background .15s ease, border-color .15s ease;
+}
+.view-toggle:hover { background: rgb(255 255 255 / 18%); border-color: rgb(255 255 255 / 65%); }
+.view-toggle:focus-visible { outline-color: #fff; }
+@media (min-width: 600px) { .view-toggle { width: max-content; margin-left: auto; } }
 main { padding-block: 1.75rem 3rem; }
 .catalog + .catalog { margin-top: 2.75rem; }
 .section-head {

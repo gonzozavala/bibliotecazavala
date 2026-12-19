@@ -6,9 +6,27 @@ const ui = {
   libraryStatus: $('#library-status'), librarySearch: $('#library-search'), libraryAvailable: $('#library-available'),
   libraryError: $('#library-error'), libraryBody: $('#library-body'), inventoryStatus: $('#inventory-status'),
   inventoryType: $('#inventory-type'), inventoryError: $('#inventory-error'), inventoryGrid: $('#inventory-grid'),
-  inventoryEmpty: $('#inventory-empty'),
+  inventoryEmpty: $('#inventory-empty'), librarySection: $('#biblioteca'), inventorySection: $('#inventario'),
+  libraryTitle: $('#library-title'), inventoryTitle: $('#inventory-title'), viewToggle: $('.view-toggle'),
 };
 const library = { rows: [], emptyRow: null, sort: { key: null, dir: 'asc' } };
+const view = { current: null };
+
+function applyView({ focus = false } = {}) {
+  const showInventory = window.location.hash === '#inventario';
+  const next = showInventory ? 'inventario' : 'biblioteca';
+  if (view.current === next) return;
+  view.current = next;
+  ui.librarySection.hidden = showInventory;
+  ui.inventorySection.hidden = !showInventory;
+  ui.viewToggle.textContent = showInventory ? 'Ver Biblioteca' : 'Ver Inventario (instrumental y equipamiento)';
+  ui.viewToggle.href = showInventory ? '#biblioteca' : '#inventario';
+  document.title = showInventory ? 'Inventario — Biblioteca HRZ' : 'Biblioteca HRZ';
+  if (focus) {
+    (showInventory ? ui.inventoryTitle : ui.libraryTitle).focus();
+    window.scrollTo(0, 0);
+  }
+}
 
 function el(tag, className = '', text) {
   const node = document.createElement(tag);
@@ -524,6 +542,8 @@ function mount(result, errorElement, statusElement, message, render) {
 }
 
 async function init() {
+  applyView();
+  window.addEventListener('hashchange', () => applyView({ focus: true }));
   ui.librarySearch.addEventListener('input', applyLibraryFilters);
   ui.libraryAvailable.addEventListener('change', applyLibraryFilters);
   for (const th of document.querySelectorAll('th[data-sort]')) {

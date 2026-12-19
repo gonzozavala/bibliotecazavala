@@ -6,7 +6,7 @@
   <meta name="description" content="Catálogo de libros e inventario de la Biblioteca HRZ.">
   <title>Biblioteca HRZ</title>
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>#loading { display: none; }</style></noscript>
+  <noscript><style>#loading { display: none; } #inventario[hidden] { display: block; }</style></noscript>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -19,13 +19,14 @@
       <p class="eyebrow">Catálogo abierto</p>
       <h1>Biblioteca Dr. Horacio Raúl Zavala</h1>
       <p class="lede">Biblioteca e inventario del Dr. Horacio Raúl Zavala.</p>
+      <a href="#inventario" class="view-toggle">Ver Inventario (instrumental y equipamiento)</a>
     </div>
   </header>
 
   <main id="contenido" class="wrap" aria-busy="true">
-    <section class="catalog" aria-labelledby="library-title">
+    <section id="biblioteca" class="catalog" aria-labelledby="library-title">
       <div class="section-head">
-        <h2 id="library-title">Biblioteca</h2>
+        <h2 id="library-title" tabindex="-1">Biblioteca</h2>
         <p id="library-status" class="status" role="status" aria-live="polite"></p>
       </div>
       <div class="controls">
@@ -57,9 +58,9 @@
       </div>
     </section>
 
-    <section class="catalog" aria-labelledby="inventory-title">
+    <section id="inventario" class="catalog" aria-labelledby="inventory-title" hidden>
       <div class="section-head">
-        <h2 id="inventory-title">Inventario</h2>
+        <h2 id="inventory-title" tabindex="-1">Inventario</h2>
         <p id="inventory-status" class="status" role="status" aria-live="polite"></p>
       </div>
       <div class="controls">
