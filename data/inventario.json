@@ -8,7 +8,13 @@
     "price": 525000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/1-1-480.jpg"
+      "assets/img/inventory/1-1-480.jpg",
+      "assets/img/inventory/1-2-480.jpg",
+      "assets/img/inventory/1-3-480.jpg",
+      "assets/img/inventory/1-4-480.jpg",
+      "assets/img/inventory/1-5-480.jpg",
+      "assets/img/inventory/1-6-480.jpg",
+      "assets/img/inventory/1-7-480.jpg"
     ]
   },
   {
@@ -32,7 +38,10 @@
     "price": 240000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/3-1-480.jpg"
+      "assets/img/inventory/3-1-480.jpg",
+      "assets/img/inventory/3-2-480.jpg",
+      "assets/img/inventory/3-3-480.jpg",
+      "assets/img/inventory/3-4-480.jpg"
     ]
   },
   {
@@ -44,7 +53,10 @@
     "price": 190000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/4-1-480.jpg"
+      "assets/img/inventory/4-1-480.jpg",
+      "assets/img/inventory/4-2-480.jpg",
+      "assets/img/inventory/4-3-480.jpg",
+      "assets/img/inventory/4-4-480.jpg"
     ]
   },
   {
@@ -56,7 +68,9 @@
     "price": 185000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/5-1-480.jpg"
+      "assets/img/inventory/5-1-480.jpg",
+      "assets/img/inventory/5-2-480.jpg",
+      "assets/img/inventory/5-3-480.jpg"
     ]
   },
   {
@@ -68,7 +82,9 @@
     "price": 130000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/6-1-480.jpg"
+      "assets/img/inventory/6-1-480.jpg",
+      "assets/img/inventory/6-2-480.jpg",
+      "assets/img/inventory/6-3-480.jpg"
     ]
   },
   {
@@ -80,7 +96,10 @@
     "price": 120000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/7-1-480.jpg"
+      "assets/img/inventory/7-1-480.jpg",
+      "assets/img/inventory/7-2-480.jpg",
+      "assets/img/inventory/7-3-480.jpg",
+      "assets/img/inventory/7-4-480.jpg"
     ]
   },
   {
@@ -92,7 +111,8 @@
     "price": 110000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/8-1-480.jpg"
+      "assets/img/inventory/8-1-480.jpg",
+      "assets/img/inventory/8-2-480.jpg"
     ]
   },
   {
@@ -128,7 +148,10 @@
     "price": 85000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/11-1-480.jpg"
+      "assets/img/inventory/11-1-480.jpg",
+      "assets/img/inventory/11-2-480.jpg",
+      "assets/img/inventory/11-3-480.jpg",
+      "assets/img/inventory/11-4-480.jpg"
     ]
   },
   {
@@ -140,7 +163,9 @@
     "price": 67500,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/12-1-480.jpg"
+      "assets/img/inventory/12-1-480.jpg",
+      "assets/img/inventory/12-2-480.jpg",
+      "assets/img/inventory/12-3-480.jpg"
     ]
   },
   {
@@ -152,7 +177,8 @@
     "price": 60000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/13-1-480.jpg"
+      "assets/img/inventory/13-1-480.jpg",
+      "assets/img/inventory/13-2-480.jpg"
     ]
   },
   {
@@ -164,7 +190,10 @@
     "price": 60000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/14-1-480.jpg"
+      "assets/img/inventory/14-1-480.jpg",
+      "assets/img/inventory/14-2-480.jpg",
+      "assets/img/inventory/14-3-480.jpg",
+      "assets/img/inventory/14-4-480.jpg"
     ]
   },
   {
@@ -176,7 +205,9 @@
     "price": 50000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/15-1-480.jpg"
+      "assets/img/inventory/15-1-480.jpg",
+      "assets/img/inventory/15-2-480.jpg",
+      "assets/img/inventory/15-3-480.jpg"
     ]
   },
   {
@@ -188,7 +219,9 @@
     "price": 41500,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/16-1-480.jpg"
+      "assets/img/inventory/16-1-480.jpg",
+      "assets/img/inventory/16-2-480.jpg",
+      "assets/img/inventory/16-3-480.jpg"
     ]
   },
   {
@@ -200,7 +233,8 @@
     "price": 40000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/17-1-480.jpg"
+      "assets/img/inventory/17-1-480.jpg",
+      "assets/img/inventory/17-2-480.jpg"
     ]
   },
   {
@@ -224,7 +258,8 @@
     "price": 30000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/19-1-480.jpg"
+      "assets/img/inventory/19-1-480.jpg",
+      "assets/img/inventory/19-2-480.jpg"
     ]
   },
   {
@@ -236,7 +271,8 @@
     "price": null,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/20-1-480.jpg"
+      "assets/img/inventory/20-1-480.jpg",
+      "assets/img/inventory/20-2-480.jpg"
     ]
   },
   {
@@ -248,7 +284,9 @@
     "price": 25000,
     "isAvailable": true,
     "images": [
-      "assets/img/inventory/21-1-480.jpg"
+      "assets/img/inventory/21-1-480.jpg",
+      "assets/img/inventory/21-2-480.jpg",
+      "assets/img/inventory/21-3-480.jpg"
     ]
   }
 ]

@@ -46,6 +46,10 @@ function availabilityBadge(isAvailable) {
   return createBadge(isAvailable ? 'Disponible' : 'No disponible', isAvailable ? 'yes' : 'no');
 }
 
+function formatItemPrice(value) {
+  return value === null ? 'Consultar precio' : formatPrice(value);
+}
+
 function buildInquiryText(book) {
   const lines = [
     'Hola, me interesa este libro:',
@@ -57,8 +61,8 @@ function buildInquiryText(book) {
   return lines.join('\n');
 }
 
-function createBookDialog() {
-  const dialog = el('dialog', 'book-dialog');
+function createDetailDialog() {
+  const dialog = el('dialog', 'detail-dialog');
   const media = el('div', 'dialog-media');
   const close = el('button', 'dialog-close', '×');
   close.type = 'button';
@@ -109,171 +113,229 @@ function createBookDialog() {
   return { dialog, close, stage, controls, prev, next, counter, details, footer, inquire, form, formView, nombre, contacto, mensaje, botcheck, back, submit, status, requestId: 0, submitting: false };
 }
 
-const bookDialog = createBookDialog();
+const detailDialog = createDetailDialog();
 
-function createDialogImage(src, alt, loader) {
-  const image = Object.assign(document.createElement('img'), { src, alt, width: 1200, height: 1600, loading: 'eager', decoding: 'async' });
+const bookPresenter = {
+  kind: 'libro',
+  dialogClass: '',
+  stageClass: '',
+  imageWidth: 1200,
+  imageHeight: 1600,
+  alt(book) {
+    return book.authors.length ? `${book.title} — ${book.authors.join(', ')}` : book.title;
+  },
+  details(book) {
+    const fields = [
+      ['Título', book.title],
+      ['Autores', book.authors.join(', ')],
+      ['Año', book.year ?? '—'],
+      ['Editorial', book.publisher],
+      ['Disponibilidad', book.isAvailable ? 'Disponible' : 'No disponible'],
+    ];
+    if (book.additionalInfo) fields.push(['Observaciones', book.additionalInfo]);
+    return fields;
+  },
+  message: buildInquiryText,
+  subject(book) {
+    return `Consulta por libro: ${book.title}`;
+  },
+};
+
+const inventoryPresenter = {
+  kind: 'inventario',
+  dialogClass: 'detail-dialog--wide',
+  stageClass: 'dialog-stage--landscape',
+  imageWidth: 1200,
+  imageHeight: 675,
+  alt(item) {
+    return item.name;
+  },
+  details(item) {
+    return [
+      ['Nombre', item.name],
+      ['Tipo', item.type],
+      ['Categoría', item.category],
+      ['Descripción', item.description],
+      ['Precio', formatItemPrice(item.price)],
+      ['Disponibilidad', item.isAvailable ? 'Disponible' : 'No disponible'],
+    ];
+  },
+  message(item) {
+    return [
+      'Hola, me interesa este artículo:',
+      `Nombre: ${item.name}`,
+      `Tipo: ${item.type}`,
+      `Categoría: ${item.category}`,
+      `Descripción: ${item.description}`,
+      `Precio: ${formatItemPrice(item.price)}`,
+      `ID: ${item.id}`,
+    ].join('\n');
+  },
+  subject(item) {
+    return `Consulta por inventario: ${item.name}`;
+  },
+};
+
+function createDialogImage(src, alt, loader, width, height) {
+  const image = Object.assign(document.createElement('img'), { src, alt, width, height, loading: 'eager', decoding: 'async' });
   image.addEventListener('load', () => { image.classList.add('is-loaded'); loader.hidden = true; }, { once: true });
   image.addEventListener('error', () => { image.remove(); loader.hidden = true; }, { once: true });
   return image;
 }
 
 function resetInquiry() {
-  bookDialog.requestId += 1;
-  bookDialog.submitting = false;
-  bookDialog.form.hidden = false;
-  bookDialog.submit.disabled = false;
-  bookDialog.nombre.value = '';
-  bookDialog.contacto.value = '';
-  bookDialog.mensaje.value = '';
-  bookDialog.botcheck.checked = false;
-  bookDialog.status.replaceChildren();
+  detailDialog.requestId += 1;
+  detailDialog.submitting = false;
+  detailDialog.form.hidden = false;
+  detailDialog.submit.disabled = false;
+  detailDialog.nombre.value = '';
+  detailDialog.contacto.value = '';
+  detailDialog.mensaje.value = '';
+  detailDialog.botcheck.checked = false;
+  detailDialog.status.replaceChildren();
 }
 
 function showDialogDetails() {
-  bookDialog.formView.hidden = true;
-  bookDialog.details.hidden = false;
-  bookDialog.footer.hidden = false;
+  detailDialog.formView.hidden = true;
+  detailDialog.details.hidden = false;
+  detailDialog.footer.hidden = false;
   resetInquiry();
 }
 
 function showInquiryForm() {
   resetInquiry();
-  bookDialog.details.hidden = true;
-  bookDialog.footer.hidden = true;
-  bookDialog.formView.hidden = false;
-  bookDialog.mensaje.value = buildInquiryText(bookDialog.book);
-  bookDialog.nombre.focus();
+  detailDialog.details.hidden = true;
+  detailDialog.footer.hidden = true;
+  detailDialog.formView.hidden = false;
+  detailDialog.mensaje.value = detailDialog.presenter.message(detailDialog.item);
+  detailDialog.nombre.focus();
 }
 
 function showInquirySuccess() {
   const close = el('button', 'inquire-btn', 'Cerrar');
   close.type = 'button';
-  close.addEventListener('click', closeBookDialog);
-  bookDialog.form.hidden = true;
-  bookDialog.status.replaceChildren(el('p', 'form-success', '¡Gracias! Te vamos a contactar.'), close);
+  close.addEventListener('click', closeDetailDialog);
+  detailDialog.form.hidden = true;
+  detailDialog.status.replaceChildren(el('p', 'form-success', '¡Gracias! Te vamos a contactar.'), close);
 }
 
 async function submitInquiry(event) {
   event.preventDefault();
-  if (bookDialog.submitting) return;
-  if (bookDialog.botcheck.checked) {
+  if (detailDialog.submitting) return;
+  if (detailDialog.botcheck.checked) {
     showInquirySuccess();
     return;
   }
-  const nombre = bookDialog.nombre.value.trim();
-  const contacto = bookDialog.contacto.value.trim();
-  const mensaje = bookDialog.mensaje.value.trim();
-  bookDialog.nombre.value = nombre;
-  bookDialog.contacto.value = contacto;
-  bookDialog.mensaje.value = mensaje;
+  const nombre = detailDialog.nombre.value.trim();
+  const contacto = detailDialog.contacto.value.trim();
+  const mensaje = detailDialog.mensaje.value.trim();
+  detailDialog.nombre.value = nombre;
+  detailDialog.contacto.value = contacto;
+  detailDialog.mensaje.value = mensaje;
   if (!nombre || !contacto || !mensaje) {
-    bookDialog.form.reportValidity();
+    detailDialog.form.reportValidity();
     return;
   }
-  bookDialog.status.replaceChildren();
+  detailDialog.status.replaceChildren();
   if (!WEB3FORMS_ACCESS_KEY || !CONTACT_ENDPOINT) {
-    bookDialog.status.textContent = 'formulario no configurado';
+    detailDialog.status.textContent = 'formulario no configurado';
     return;
   }
-  const book = bookDialog.book;
-  const requestId = ++bookDialog.requestId;
-  bookDialog.submitting = true;
-  bookDialog.submit.disabled = true;
+  const { presenter, item } = detailDialog;
+  const requestId = ++detailDialog.requestId;
+  detailDialog.submitting = true;
+  detailDialog.submit.disabled = true;
   try {
     const response = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `Consulta por libro: ${book.title}`,
+        subject: presenter.subject(item),
         from_name: 'Biblioteca HRZ',
-        nombre, contacto, mensaje, libroId: book.id, botcheck: '',
+        nombre, contacto, mensaje, itemKind: presenter.kind, itemId: item.id, botcheck: '',
       }),
     });
     const data = await response.json();
     if (!response.ok || data.success !== true) throw new Error('Web3Forms submission failed');
-    if (bookDialog.requestId === requestId) showInquirySuccess();
+    if (detailDialog.requestId === requestId) showInquirySuccess();
   } catch (error) {
-    if (bookDialog.requestId === requestId) bookDialog.status.textContent = 'No se pudo enviar. Probá de nuevo.';
+    if (detailDialog.requestId === requestId) detailDialog.status.textContent = 'No se pudo enviar. Probá de nuevo.';
   } finally {
-    if (bookDialog.requestId === requestId) {
-      bookDialog.submitting = false;
-      bookDialog.submit.disabled = false;
+    if (detailDialog.requestId === requestId) {
+      detailDialog.submitting = false;
+      detailDialog.submit.disabled = false;
     }
   }
 }
 
-function renderDialogImage(book) {
-  const total = book.images.length;
-  const alt = book.authors.length ? `${book.title} — ${book.authors.join(', ')}` : book.title;
-  const src = total ? book.images[bookDialog.index].replace('-480', '-1200') : null;
-  if (!src) bookDialog.stage.replaceChildren(createPlaceholder());
+function renderDialogImage(item) {
+  const presenter = detailDialog.presenter;
+  const total = item.images.length;
+  const alt = presenter.alt(item);
+  const src = total ? item.images[detailDialog.index].replace('-480', '-1200') : null;
+  if (!src) detailDialog.stage.replaceChildren(createPlaceholder());
   else {
     const loader = Object.assign(el('img', 'loading-element'), { src: 'assets/img/loading/loading-element.gif', alt: '', width: 56, height: 56 });
     loader.setAttribute('aria-hidden', 'true');
-    const photo = createDialogImage(src, alt, loader);
-    bookDialog.stage.replaceChildren(photo, loader);
+    const photo = createDialogImage(src, alt, loader, presenter.imageWidth, presenter.imageHeight);
+    detailDialog.stage.replaceChildren(photo, loader);
     if (photo.complete) loader.hidden = true;
   }
-  bookDialog.controls.hidden = total < 2;
-  bookDialog.counter.textContent = total ? `${bookDialog.index + 1} / ${total}` : '';
-  bookDialog.prev.disabled = bookDialog.index === 0;
-  bookDialog.next.disabled = bookDialog.index === total - 1;
+  detailDialog.controls.hidden = total < 2;
+  detailDialog.counter.textContent = total ? `${detailDialog.index + 1} / ${total}` : '';
+  detailDialog.prev.disabled = detailDialog.index === 0;
+  detailDialog.next.disabled = detailDialog.index === total - 1;
 }
 
-function openBookDialog(book, trigger) {
-  bookDialog.book = book;
-  bookDialog.index = 0;
-  bookDialog.opener = trigger;
+function openDetailDialog(presenter, item, trigger) {
+  if (detailDialog.dialog.open) return;
+  detailDialog.presenter = presenter;
+  detailDialog.item = item;
+  detailDialog.index = 0;
+  detailDialog.opener = trigger;
+  detailDialog.dialog.className = `detail-dialog${presenter.dialogClass ? ` ${presenter.dialogClass}` : ''}`;
+  detailDialog.stage.className = `dialog-stage${presenter.stageClass ? ` ${presenter.stageClass}` : ''}`;
   showDialogDetails();
-  const fields = [
-    ['Título', book.title],
-    ['Autores', book.authors.join(', ')],
-    ['Año', book.year ?? '—'],
-    ['Editorial', book.publisher],
-    ['Disponibilidad', book.isAvailable ? 'Disponible' : 'No disponible'],
-  ];
-  if (book.additionalInfo) fields.push(['Observaciones', book.additionalInfo]);
   const list = document.createDocumentFragment();
-  fields.forEach(([label, value]) => list.append(el('dt', '', label), el('dd', '', String(value))));
-  bookDialog.details.replaceChildren(list);
-  bookDialog.inquire.onclick = showInquiryForm;
-  renderDialogImage(book);
-  bookDialog.dialog.showModal();
+  presenter.details(item).forEach(([label, value]) => list.append(el('dt', '', label), el('dd', '', String(value))));
+  detailDialog.details.replaceChildren(list);
+  detailDialog.inquire.onclick = showInquiryForm;
+  renderDialogImage(item);
+  detailDialog.dialog.showModal();
 }
 
 function moveCarousel(step) {
-  const book = bookDialog.book;
-  if (!book || book.images.length < 2) return;
-  const index = bookDialog.index + step;
-  if (index < 0 || index >= book.images.length) return;
-  bookDialog.index = index;
-  renderDialogImage(book);
+  const item = detailDialog.item;
+  if (!item || item.images.length < 2) return;
+  const index = detailDialog.index + step;
+  if (index < 0 || index >= item.images.length) return;
+  detailDialog.index = index;
+  renderDialogImage(item);
 }
 
-function closeBookDialog() {
-  bookDialog.dialog.close();
-  bookDialog.opener?.focus();
+function closeDetailDialog() {
+  detailDialog.dialog.close();
+  detailDialog.opener?.focus();
 }
 
-bookDialog.close.addEventListener('click', closeBookDialog);
-bookDialog.dialog.addEventListener('click', (event) => {
-  if (event.target === bookDialog.dialog) closeBookDialog();
+detailDialog.close.addEventListener('click', closeDetailDialog);
+detailDialog.dialog.addEventListener('click', (event) => {
+  if (event.target === detailDialog.dialog) closeDetailDialog();
 });
-bookDialog.dialog.addEventListener('close', () => {
+detailDialog.dialog.addEventListener('close', () => {
   showDialogDetails();
-  bookDialog.opener?.focus();
+  detailDialog.opener?.focus();
 });
-bookDialog.form.addEventListener('submit', submitInquiry);
-bookDialog.back.addEventListener('click', () => {
+detailDialog.form.addEventListener('submit', submitInquiry);
+detailDialog.back.addEventListener('click', () => {
   showDialogDetails();
-  bookDialog.inquire.focus();
+  detailDialog.inquire.focus();
 });
-bookDialog.prev.addEventListener('click', () => moveCarousel(-1));
-bookDialog.next.addEventListener('click', () => moveCarousel(1));
-bookDialog.dialog.addEventListener('keydown', (event) => {
-  if (!bookDialog.book || bookDialog.book.images.length < 2) return;
+detailDialog.prev.addEventListener('click', () => moveCarousel(-1));
+detailDialog.next.addEventListener('click', () => moveCarousel(1));
+detailDialog.dialog.addEventListener('keydown', (event) => {
+  if (!detailDialog.item || detailDialog.item.images.length < 2) return;
   if (event.key === 'ArrowLeft') { event.preventDefault(); moveCarousel(-1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); moveCarousel(1); }
 });
@@ -295,7 +357,7 @@ function createBookRow(book) {
   availability.append(availabilityBadge(book.isAvailable));
   const row = el('tr', 'book-row');
   row.append(coverCell, titleCell, el('td', 'book-authors', book.authors.join(', ')), el('td', 'book-year', book.year ?? '—'), el('td', 'book-publisher', book.publisher), availability);
-  row.addEventListener('click', () => openBookDialog(book, titleButton));
+  row.addEventListener('click', () => openDetailDialog(bookPresenter, book, titleButton));
   return { book, row, haystack: normalizeText(`${book.title} ${book.authors.join(' ')}`) };
 }
 
@@ -374,13 +436,20 @@ function createInventoryCard(item) {
   const media = el('div', 'card-media');
   media.append(item.images.length ? createImage(item.images[0], item.name, 480, 320) : createPlaceholder());
   const footer = el('div', 'card-footer');
-  if (item.price !== null) footer.append(el('span', 'price', formatPrice(item.price)));
+  footer.append(el('span', 'price', formatItemPrice(item.price)));
   footer.append(availabilityBadge(item.isAvailable));
+  const nameButton = el('button', 'book-title', item.name);
+  nameButton.type = 'button';
+  const heading = el('h3', 'card-title');
+  heading.append(nameButton);
+  const badges = el('div', 'card-badges');
+  badges.append(createBadge(item.type, 'type'), createBadge(item.category, 'type'));
   const body = el('div', 'card-body');
-  body.append(el('h3', '', item.name), createBadge(item.type, 'type'), el('p', 'card-description', item.description), footer);
+  body.append(heading, badges, el('p', 'card-description', item.description), footer);
   const card = el('article', 'card');
   card.dataset.type = item.type;
   card.append(media, body);
+  card.addEventListener('click', () => openDetailDialog(inventoryPresenter, item, nameButton));
   return card;
 }
 
