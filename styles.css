@@ -48,7 +48,7 @@ h1, h2, h3 { font-family: var(--serif); }
   letter-spacing: .16em; text-transform: uppercase;
 }
 .site-header h1 { margin: 0; font-size: clamp(2.25rem, 8vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; }
-.lede { max-width: 44rem; margin: .8rem 0 0; color: #ddd4c5; font-size: clamp(1rem, 2.5vw, 1.12rem); }
+.lede { text-align: justify; margin: .8rem 0 0; color: #ddd4c5; font-size: clamp(1rem, 2.5vw, 1.12rem); }
 .view-toggle {
   display: flex; align-items: center; justify-content: center;
   width: 100%; min-height: 44px; margin-top: 1.15rem; padding: .55rem 1rem;
