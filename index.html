@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Catálogo de libros e inventario de la Biblioteca HRZ.">
-  <title>Biblioteca HRZ</title>
+  <title>Biblioteca Dr. Horacio Raúl Zavala</title>
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>#loading { display: none; } #inventario[hidden] { display: block; }</style></noscript>
+  <noscript><style>#loading { display: none; } main[hidden] { display: block; } #biblioteca, #inventario { display: none; }</style></noscript>
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <div id="loading" class="loading" role="status" aria-live="polite">
+  <div id="loading" class="loading" role="status" aria-live="polite" hidden>
     <img src="assets/img/loading/loading-main.gif" alt="" aria-hidden="true" width="96" height="96">
   </div>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap header-inner">
       <p class="eyebrow">Biblioteca e inventario</p>
-      <h1>Biblioteca Dr. Horacio Raúl Zavala</h1>
+      <h1 tabindex="-1"><a class="heading-link" href="#" title="Volver al inicio">Biblioteca Dr. Horacio Raúl Zavala</a></h1>
+      <div class="header-intro">
         <p class="lede">
           Por primera vez abierta al público, la Biblioteca del Dr. Horacio Raúl Zavala ofrece unos 150 ejemplares variados del mundo de la Odontología, agrupados bajo diez categorías.
         </p>
         <p class="lede">
-          La colección contiene ejemplares de mediados de los 40 hasta mediados de los 90. Algunos libros son verdaderos clásicos en su rubro.
+          La colección contiene ejemplares de mediados de los '40 hasta mediados de los '90. Algunos libros son verdaderos clásicos en su especialidad.
           La misma queda abierta tanto a entidades como universidades, asociaciones odontológicas, museos, etc., bajo la figura de donación, como a particulares, sean profesionales, estudiantes o cualquier persona que encuentre interés en uno de los ejemplares, bajo la figura de valor simbólico.
         </p>
         <p class="lede">
@@ -31,11 +32,16 @@
         <p class="lede">
           Adicionalmente, pueden consultar por el inventario del Dr. Zavala, en el cuál encontrarán equipamiento e instrumental.
         </p>
-      <a href="#inventario" class="view-toggle">Ver Inventario (instrumental y equipamiento)</a>
+      </div>
+      <nav class="header-actions" aria-label="Secciones y contacto">
+        <button id="nav-biblioteca" class="header-btn" type="button">Ver Biblioteca</button>
+        <button id="nav-inventario" class="header-btn" type="button">Ver Inventario (instrumental y equipamiento)</button>
+        <button id="nav-contacto" class="header-btn header-btn--contact" type="button">Contacto</button>
+      </nav>
     </div>
   </header>
 
-  <main id="contenido" class="wrap" aria-busy="true">
+  <main id="contenido" class="wrap" aria-busy="true" hidden>
     <section id="biblioteca" class="catalog" aria-labelledby="library-title">
       <div class="section-head">
         <h2 id="library-title" tabindex="-1">Biblioteca</h2>

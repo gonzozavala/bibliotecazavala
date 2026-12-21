@@ -7,23 +7,49 @@ const ui = {
   libraryError: $('#library-error'), libraryBody: $('#library-body'), inventoryStatus: $('#inventory-status'),
   inventoryType: $('#inventory-type'), inventoryError: $('#inventory-error'), inventoryGrid: $('#inventory-grid'),
   inventoryEmpty: $('#inventory-empty'), librarySection: $('#biblioteca'), inventorySection: $('#inventario'),
-  libraryTitle: $('#library-title'), inventoryTitle: $('#inventory-title'), viewToggle: $('.view-toggle'),
+  libraryTitle: $('#library-title'), inventoryTitle: $('#inventory-title'), main: $('#contenido'),
+  header: $('.site-header'), headerIntro: $('.header-intro'), heading: $('h1'), headingLink: $('.heading-link'),
+  libraryButton: $('#nav-biblioteca'), inventoryButton: $('#nav-inventario'), contactButton: $('#nav-contacto'),
+  loading: $('#loading'),
 };
 const library = { rows: [], emptyRow: null, sort: { key: null, dir: 'asc' } };
 const view = { current: null };
+let catalogsLoaded = false;
+
+const viewTitles = {
+  landing: 'Biblioteca Dr. Horacio Raúl Zavala',
+  biblioteca: 'Biblioteca — Dr. HRZ',
+  inventario: 'Inventario — Dr. HRZ',
+};
+
+function viewFromHash() {
+  const hash = window.location.hash;
+  if (hash === '#biblioteca') return 'biblioteca';
+  if (hash === '#inventario') return 'inventario';
+  return 'landing';
+}
+
+function syncLoading() {
+  ui.loading.hidden = catalogsLoaded || view.current === 'landing';
+}
 
 function applyView({ focus = false } = {}) {
-  const showInventory = window.location.hash === '#inventario';
-  const next = showInventory ? 'inventario' : 'biblioteca';
+  const next = viewFromHash();
   if (view.current === next) return;
   view.current = next;
-  ui.librarySection.hidden = showInventory;
-  ui.inventorySection.hidden = !showInventory;
-  ui.viewToggle.textContent = showInventory ? 'Ver Biblioteca' : 'Ver Inventario (instrumental y equipamiento)';
-  ui.viewToggle.href = showInventory ? '#biblioteca' : '#inventario';
-  document.title = showInventory ? 'Inventario — Biblioteca HRZ' : 'Biblioteca HRZ';
+  const onLanding = next === 'landing';
+  ui.main.hidden = onLanding;
+  ui.librarySection.hidden = next !== 'biblioteca';
+  ui.inventorySection.hidden = next !== 'inventario';
+  ui.header.classList.toggle('is-compact', !onLanding);
+  ui.headerIntro.hidden = !onLanding;
+  ui.libraryButton.disabled = next === 'biblioteca';
+  ui.inventoryButton.disabled = next === 'inventario';
+  document.title = viewTitles[next];
+  syncLoading();
   if (focus) {
-    (showInventory ? ui.inventoryTitle : ui.libraryTitle).focus();
+    const target = onLanding ? ui.heading : next === 'inventario' ? ui.inventoryTitle : ui.libraryTitle;
+    target.focus();
     window.scrollTo(0, 0);
   }
 }
@@ -108,7 +134,7 @@ function createDetailDialog() {
   const counter = el('span', 'carousel-counter');
   const controls = el('div', 'carousel-controls');
   controls.append(prev, counter, next);
-  media.append(close, stage, controls);
+  media.append(stage, controls);
   const details = el('dl', 'dialog-details');
   const footer = el('div', 'dialog-footer');
   const inquire = el('button', 'inquire-btn', 'Me interesa');
@@ -136,13 +162,16 @@ function createDetailDialog() {
   const status = el('div', 'form-status');
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
+  const formTitle = el('h2', 'dialog-title', 'Contacto');
+  formTitle.id = 'dialog-form-title';
+  formTitle.hidden = true;
   const formView = el('div', 'dialog-form-view');
   formView.hidden = true;
-  formView.append(form, status);
+  formView.append(formTitle, form, status);
 
-  dialog.append(media, details, footer, formView);
+  dialog.append(media, close, details, footer, formView);
   document.body.append(dialog);
-  return { dialog, close, stage, controls, prev, next, counter, details, footer, inquire, form, formView, nombre, contacto, mensaje, botcheck, back, submit, status, requestId: 0, submitting: false };
+  return { dialog, media, close, stage, controls, prev, next, counter, details, footer, inquire, formTitle, form, formView, nombre, contacto, mensaje, botcheck, back, submit, status, requestId: 0, submitting: false };
 }
 
 const detailDialog = createDetailDialog();
@@ -207,6 +236,13 @@ const inventoryPresenter = {
   },
 };
 
+const contactPresenter = {
+  kind: null,
+  subject() {
+    return 'Consulta - Biblioteca Dr. Horacio Raúl Zavala';
+  },
+};
+
 function createDialogImage(src, alt, loader, width, height) {
   const image = Object.assign(document.createElement('img'), { src, alt, width, height, loading: 'eager', decoding: 'async' });
   image.addEventListener('load', () => { image.classList.add('is-loaded'); loader.hidden = true; }, { once: true });
@@ -227,6 +263,10 @@ function resetInquiry() {
 }
 
 function showDialogDetails() {
+  detailDialog.dialog.removeAttribute('aria-labelledby');
+  detailDialog.formTitle.hidden = true;
+  detailDialog.back.hidden = false;
+  detailDialog.media.hidden = false;
   detailDialog.formView.hidden = true;
   detailDialog.details.hidden = false;
   detailDialog.footer.hidden = false;
@@ -238,7 +278,9 @@ function showInquiryForm() {
   detailDialog.details.hidden = true;
   detailDialog.footer.hidden = true;
   detailDialog.formView.hidden = false;
-  detailDialog.mensaje.value = detailDialog.presenter.message(detailDialog.item);
+  if (detailDialog.item && detailDialog.presenter.message) {
+    detailDialog.mensaje.value = detailDialog.presenter.message(detailDialog.item);
+  }
   detailDialog.nombre.focus();
 }
 
@@ -277,15 +319,21 @@ async function submitInquiry(event) {
   detailDialog.submitting = true;
   detailDialog.submit.disabled = true;
   try {
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: presenter.subject(item),
+      from_name: 'Biblioteca HRZ',
+      nombre, contacto, mensaje,
+    };
+    if (presenter.kind && item) {
+      payload.itemKind = presenter.kind;
+      payload.itemId = item.id;
+    }
+    payload.botcheck = '';
     const response = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: presenter.subject(item),
-        from_name: 'Biblioteca HRZ',
-        nombre, contacto, mensaje, itemKind: presenter.kind, itemId: item.id, botcheck: '',
-      }),
+      body: JSON.stringify(payload),
     });
     const data = await response.json();
     if (!response.ok || data.success !== true) throw new Error('Web3Forms submission failed');
@@ -334,6 +382,22 @@ function openDetailDialog(presenter, item, trigger) {
   detailDialog.inquire.onclick = showInquiryForm;
   renderDialogImage(item);
   detailDialog.dialog.showModal();
+}
+
+function openContactDialog(trigger) {
+  if (detailDialog.dialog.open) return;
+  detailDialog.presenter = contactPresenter;
+  detailDialog.item = null;
+  detailDialog.index = 0;
+  detailDialog.opener = trigger;
+  detailDialog.dialog.className = 'detail-dialog';
+  detailDialog.stage.className = 'dialog-stage';
+  detailDialog.media.hidden = true;
+  detailDialog.formTitle.hidden = false;
+  detailDialog.back.hidden = true;
+  detailDialog.dialog.setAttribute('aria-labelledby', detailDialog.formTitle.id);
+  detailDialog.dialog.showModal();
+  showInquiryForm();
 }
 
 function moveCarousel(step) {
@@ -544,6 +608,15 @@ function mount(result, errorElement, statusElement, message, render) {
 async function init() {
   applyView();
   window.addEventListener('hashchange', () => applyView({ focus: true }));
+  ui.libraryButton.addEventListener('click', () => { window.location.hash = '#biblioteca'; });
+  ui.inventoryButton.addEventListener('click', () => { window.location.hash = '#inventario'; });
+  ui.contactButton.addEventListener('click', () => openContactDialog(ui.contactButton));
+  ui.headingLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (view.current === 'landing') return;
+    history.pushState(null, '', window.location.pathname + window.location.search);
+    applyView({ focus: true });
+  });
   ui.librarySearch.addEventListener('input', applyLibraryFilters);
   ui.libraryAvailable.addEventListener('change', applyLibraryFilters);
   for (const th of document.querySelectorAll('th[data-sort]')) {
@@ -564,8 +637,9 @@ async function init() {
       applyInventoryFilter();
     });
   } finally {
-    $('#loading')?.remove();
-    $('main').removeAttribute('aria-busy');
+    catalogsLoaded = true;
+    syncLoading();
+    ui.main.removeAttribute('aria-busy');
   }
 }
 
