@@ -9,6 +9,7 @@ const ui = {
   inventoryEmpty: $('#inventory-empty'), librarySection: $('#biblioteca'), inventorySection: $('#inventario'),
   libraryTitle: $('#library-title'), inventoryTitle: $('#inventory-title'), main: $('#contenido'),
   header: $('.site-header'), headerIntro: $('.header-intro'), heading: $('h1'), headingLink: $('.heading-link'),
+  headerGallery: $('.header-gallery'), landingBanner: $('.landing-banner'),
   libraryButton: $('#nav-biblioteca'), inventoryButton: $('#nav-inventario'), contactButton: $('#nav-contacto'),
   loading: $('#loading'),
 };
@@ -43,6 +44,8 @@ function applyView({ focus = false } = {}) {
   ui.inventorySection.hidden = next !== 'inventario';
   ui.header.classList.toggle('is-compact', !onLanding);
   ui.headerIntro.hidden = !onLanding;
+  ui.headerGallery.hidden = !onLanding;
+  ui.landingBanner.hidden = !onLanding;
   ui.libraryButton.disabled = next === 'biblioteca';
   ui.inventoryButton.disabled = next === 'inventario';
   document.title = viewTitles[next];
