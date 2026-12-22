@@ -347,7 +347,7 @@ async function submitInquiry(event) {
     const payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: presenter.subject(item),
-      from_name: 'Biblioteca HRZ',
+      from_name: 'Biblioteca Dr. HRZ',
       nombre, contacto, mensaje,
     };
     if (presenter.kind && item) {
