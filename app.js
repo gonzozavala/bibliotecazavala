@@ -4,6 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 
 const ui = {
   libraryStatus: $('#library-status'), librarySearch: $('#library-search'), libraryAvailable: $('#library-available'),
+  libraryCategories: $('#library-categories'), libraryCategoryButtons: $('#library-category-buttons'),
   libraryError: $('#library-error'), libraryBody: $('#library-body'), inventoryStatus: $('#inventory-status'),
   inventoryType: $('#inventory-type'), inventoryError: $('#inventory-error'), inventoryGrid: $('#inventory-grid'),
   inventoryEmpty: $('#inventory-empty'), librarySection: $('#biblioteca'), inventorySection: $('#inventario'),
@@ -13,7 +14,7 @@ const ui = {
   libraryButton: $('#nav-biblioteca'), inventoryButton: $('#nav-inventario'), contactButton: $('#nav-contacto'),
   loading: $('#loading'),
 };
-const library = { rows: [], emptyRow: null, sort: { key: null, dir: 'asc' } };
+const library = { rows: [], emptyRow: null, category: null, sort: { key: null, dir: 'asc' } };
 const view = { current: null };
 let catalogsLoaded = false;
 
@@ -100,6 +101,26 @@ function createTypeBadge(type) {
   const badge = createBadge(type, 'type');
   const scheme = inventoryTypeSchemes[type];
   if (scheme) badge.classList.add(`badge--type-${scheme}`);
+  return badge;
+}
+
+const libraryCategorySchemes = {
+  'Anestesiología, Farmacología y Urgencias': 'anesthesia',
+  'Cirugía Bucal y Maxilofacial': 'surgery',
+  'Ciencias Básicas, Radiología y Práctica General': 'basics',
+  'Implantología': 'implant',
+  'Oclusión y Articulación Temporomandibular': 'occlusion',
+  'Odontopediatría y Ortopedia': 'pediatric',
+  'Operatoria Dental y Endodoncia': 'operative',
+  'Patología y Medicina Bucal': 'pathology',
+  'Periodoncia': 'periodontics',
+  'Prótesis y Rehabilitación Oral': 'prosthodontics',
+};
+
+function createCategoryBadge(category) {
+  const badge = createBadge(category, 'category');
+  const scheme = libraryCategorySchemes[category];
+  if (scheme) badge.classList.add(`badge--category-${scheme}`);
   return badge;
 }
 
@@ -194,6 +215,7 @@ const bookPresenter = {
       ['Autores', book.authors.join(', ')],
       ['Año', book.year ?? '—'],
       ['Editorial', book.publisher],
+      ['Categoría', book.category ?? '—'],
       ['Disponibilidad', book.isAvailable ? 'Disponible' : 'No disponible'],
     ];
     if (book.additionalInfo) fields.push(['Observaciones', book.additionalInfo]);
@@ -451,10 +473,12 @@ function createBookRow(book) {
   titleButton.type = 'button';
   titleCell.append(titleButton);
 
+  const categoryCell = el('td', 'book-category');
+  categoryCell.append(createCategoryBadge(book.category));
   const availability = el('td');
   availability.append(availabilityBadge(book.isAvailable));
   const row = el('tr', 'book-row');
-  row.append(coverCell, titleCell, el('td', 'book-authors', book.authors.join(', ')), el('td', 'book-year', book.year ?? '—'), el('td', 'book-publisher', book.publisher), availability);
+  row.append(coverCell, titleCell, el('td', 'book-authors', book.authors.join(', ')), el('td', 'book-year', book.year ?? '—'), el('td', 'book-publisher', book.publisher), categoryCell, availability);
   row.addEventListener('click', () => openDetailDialog(bookPresenter, book, titleButton));
   return { book, row, haystack: normalizeText(`${book.title} ${book.authors.join(' ')}`) };
 }
@@ -466,9 +490,9 @@ function compareBooks(a, b, key, direction) {
   } else {
     if (key === 'year') result = a.year - b.year;
     else {
-      const left = key === 'authors' ? a.authors.join(', ') : a[key];
-      const right = key === 'authors' ? b.authors.join(', ') : b[key];
-      result = left.localeCompare(right, 'es', { sensitivity: 'base' });
+      const left = key === 'authors' ? a.authors.join(', ') : key === 'category' ? String(a.category ?? '') : a[key];
+      const right = key === 'authors' ? b.authors.join(', ') : key === 'category' ? String(b.category ?? '') : b[key];
+      result = String(left ?? '').localeCompare(String(right ?? ''), 'es', { sensitivity: 'base' });
     }
     if (direction === 'desc') result = -result;
   }
@@ -493,6 +517,43 @@ function sortLibrary(key) {
   applyLibraryFilters();
 }
 
+function createCategoryFilterButton(label, category, scheme) {
+  const variant = scheme ? ` badge--category-${scheme}` : ' category-filter-btn--all';
+  const button = el('button', `badge badge--category category-filter-btn${variant}`, label);
+  button.type = 'button';
+  button.dataset.category = category;
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => {
+    const next = category || null;
+    if (library.category === next) return;
+    library.category = next;
+    syncCategoryButtons();
+    applyLibraryFilters();
+  });
+  return button;
+}
+
+function syncCategoryButtons() {
+  for (const button of ui.libraryCategoryButtons.querySelectorAll('.category-filter-btn')) {
+    const active = (button.dataset.category || null) === library.category;
+    button.setAttribute('aria-pressed', String(active));
+  }
+}
+
+function renderCategoryFilter(books) {
+  const categories = [...new Set(books.map((book) => book.category).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+  const fragment = document.createDocumentFragment();
+  fragment.append(createCategoryFilterButton('Todas', '', null));
+  for (const category of categories) {
+    fragment.append(createCategoryFilterButton(category, category, libraryCategorySchemes[category]));
+  }
+  ui.libraryCategoryButtons.replaceChildren(fragment);
+  library.category = null;
+  syncCategoryButtons();
+  ui.libraryCategories.hidden = false;
+}
+
 function renderLibrary(books) {
   const fragment = document.createDocumentFragment();
   const rows = [...books].sort((a, b) => a.id - b.id).map((book) => {
@@ -502,7 +563,7 @@ function renderLibrary(books) {
   });
   const emptyRow = el('tr');
   const emptyCell = el('td', 'empty-cell', 'No se encontraron libros con esos filtros.');
-  emptyCell.colSpan = 6;
+  emptyCell.colSpan = 7;
   emptyRow.append(emptyCell);
   emptyRow.hidden = true;
   fragment.append(emptyRow);
@@ -510,6 +571,7 @@ function renderLibrary(books) {
   ui.libraryBody.replaceChildren(fragment);
   library.rows = rows;
   library.emptyRow = emptyRow;
+  renderCategoryFilter(books);
   ui.librarySearch.disabled = false;
   ui.libraryAvailable.disabled = false;
   library.sort = { key: null, dir: 'asc' };
@@ -519,9 +581,12 @@ function renderLibrary(books) {
 function applyLibraryFilters() {
   const terms = normalizeText(ui.librarySearch.value).split(/\s+/).filter(Boolean);
   const onlyAvailable = ui.libraryAvailable.checked;
+  const selectedCategory = library.category;
   let visible = 0;
   for (const { book, row, haystack } of library.rows) {
-    const matches = (!onlyAvailable || book.isAvailable) && terms.every((term) => haystack.includes(term));
+    const matches = (!onlyAvailable || book.isAvailable)
+      && (!selectedCategory || book.category === selectedCategory)
+      && terms.every((term) => haystack.includes(term));
     row.hidden = !matches;
     if (matches) visible += 1;
   }

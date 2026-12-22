@@ -17,7 +17,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <p class="eyebrow">Biblioteca e inventario</p>
+      <p class="eyebrow">In memoriam: Dr. Horacio Raúl Zavala (1940-2025)</p>
       <h1 tabindex="-1"><a class="heading-link" href="#" title="Volver al inicio">Biblioteca Dr. Horacio Raúl Zavala</a></h1>
       <div class="header-gallery" role="group" aria-label="Retratos del Dr. Horacio Raúl Zavala">
         <figure>
@@ -83,6 +83,10 @@
           <span>Solo disponibles</span>
         </label>
       </div>
+      <div id="library-categories" class="category-filter" role="group" aria-labelledby="library-categories-label" hidden>
+        <p id="library-categories-label" class="category-filter-label">Buscar por categoría</p>
+        <div id="library-category-buttons" class="category-filter-buttons"></div>
+      </div>
       <p id="library-error" class="error" role="alert" hidden></p>
       <div class="table-wrap" role="region" aria-label="Listado de libros" tabindex="0">
         <table>
@@ -94,6 +98,7 @@
               <th scope="col" data-sort="authors"><button class="sort-btn" type="button">Autores<span class="sort-arrow" aria-hidden="true"></span></button></th>
               <th scope="col" data-sort="year"><button class="sort-btn" type="button">Año<span class="sort-arrow" aria-hidden="true"></span></button></th>
               <th scope="col" data-sort="publisher"><button class="sort-btn" type="button">Editorial<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-sort="category"><button class="sort-btn" type="button">Categoría<span class="sort-arrow" aria-hidden="true"></span></button></th>
               <th scope="col">Disponibilidad</th>
             </tr>
           </thead>

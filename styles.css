@@ -136,7 +136,7 @@ main { padding-block: 1.75rem 3rem; }
 .empty { margin: 1rem 0 0; padding: 1.5rem 1rem; color: var(--muted); text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .table-wrap:focus-visible { outline-offset: -3px; }
-table { width: 100%; min-width: 46rem; text-align: left; border-collapse: collapse; }
+table { width: 100%; min-width: 64rem; text-align: left; border-collapse: collapse; }
 caption { padding: .8rem 1rem; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--line); }
 th, td { padding: .85rem .75rem; vertical-align: top; border-bottom: 1px solid var(--line); }
 thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: #f4eee4; }
@@ -152,6 +152,7 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .book-cover img, .book-cover .placeholder { border-radius: .35rem; }
 .book-row { cursor: pointer; }
 .book-title, .book-authors, .book-publisher { overflow-wrap: anywhere; }
+.book-category { width: 14rem; }
 .book-title { display: block; width: 100%; padding: 0; color: inherit; font: inherit; font-size: 1rem; line-height: 1.35; text-align: left; background: none; border: 0; cursor: pointer; }
 .book-authors { color: var(--ink); }
 .book-year, .book-publisher { color: var(--muted); }
@@ -215,6 +216,29 @@ thead th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-t
 .badge--type-instrumental { color: #4b3b78; background: #ece7f7; border-color: #cdc2e6; }
 .badge--type-lab { color: #3f4856; background: #e9edf2; border-color: #c6d0da; }
 .badge--type-vintage { color: #7a2f45; background: #f6e6ec; border-color: #e3bccb; }
+.badge--category { color: #4b5563; background: #eef0f3; border-color: #cbd2da; white-space: normal; overflow-wrap: anywhere; text-align: left; align-items: flex-start; }
+.badge--category::before { flex: none; margin-top: .34em; }
+.badge--category-anesthesia { color: #8a1f2b; background: #fbe6e8; border-color: #eab9bf; }
+.badge--category-surgery { color: #8a3d0f; background: #fceadb; border-color: #ecc29b; }
+.badge--category-basics { color: #6f4a07; background: #f8eccb; border-color: #e2cb90; }
+.badge--category-implant { color: #465c14; background: #edf2d9; border-color: #cad6a3; }
+.badge--category-occlusion { color: #0f5c3c; background: #e0f2e8; border-color: #aed6c1; }
+.badge--category-pediatric { color: #0d5661; background: #dff1f4; border-color: #a6d3da; }
+.badge--category-operative { color: #1b4a86; background: #e4eefb; border-color: #b1cbea; }
+.badge--category-pathology { color: #38398a; background: #e9e9fa; border-color: #bcbce6; }
+.badge--category-periodontics { color: #5a2f86; background: #efe6f8; border-color: #d3bce8; }
+.badge--category-prosthodontics { color: #8a2760; background: #f9e5f0; border-color: #e6b6d1; }
+.category-filter { margin-bottom: 1rem; }
+.category-filter-label { margin: 0 0 .45rem; font-size: .84rem; font-weight: 700; }
+.category-filter-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
+.category-filter-btn {
+  min-height: 1.9rem; font-family: inherit; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.category-filter-btn:hover { border-color: currentColor; }
+.category-filter-btn--all { color: var(--ink); background: var(--surface); border-color: #b6a995; }
+.category-filter-btn--all:hover { background: #f4eee4; border-color: var(--accent); }
+.category-filter-btn[aria-pressed="true"] { font-weight: 800; box-shadow: inset 0 0 0 2px currentColor; }
 .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .card {
   display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
